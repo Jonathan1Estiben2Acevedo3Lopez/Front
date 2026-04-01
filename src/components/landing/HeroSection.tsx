@@ -1,4 +1,4 @@
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 
 import type { LandingContent } from '@/content/types';
 
@@ -19,34 +19,26 @@ export function HeroSection({ hero }: HeroSectionProps) {
       <div className="mx-auto grid max-w-layout gap-16 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 xl:items-center">
         <div className="space-y-6 lg:space-y-8">
           <div className="space-y-5">
-            <div className="flex items-start gap-2 sm:items-center sm:gap-3">
-              <p className="shrink-0 text-xs font-bold uppercase tracking-[0.3em] text-primary sm:text-sm sm:tracking-[0.38em]">
-                Docqee
-              </p>
+            <div className="flex justify-center lg:justify-start">
               <div className="inline-flex min-w-0 items-start gap-1.5 rounded-full bg-secondary/80 px-3 py-1.5 text-[11px] font-semibold leading-tight text-secondary-ink shadow-ambient sm:items-center sm:gap-2 sm:px-4 sm:py-2 sm:text-sm">
                 <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 sm:mt-0 sm:h-4 sm:w-4" />
                 <span className="min-w-0">{hero.badge}</span>
               </div>
             </div>
-            <h1 className="max-w-3xl font-headline text-4xl font-extrabold leading-[1.04] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            <h1 className="mx-auto max-w-3xl text-center font-headline text-4xl font-extrabold leading-[1.04] tracking-tight text-ink sm:text-5xl lg:mx-0 lg:text-left lg:text-6xl">
               {hero.titleStart}{' '}
               <span className="text-primary">{hero.titleAccent}</span> {hero.titleEnd}
             </h1>
-            <p className="max-w-2xl text-base leading-7 text-ink-muted sm:text-lg">
+            <p className="hidden max-w-2xl text-base leading-7 text-ink-muted sm:block sm:text-lg">
               {hero.description}
             </p>
           </div>
           <div className="hidden flex-col gap-3 sm:flex-row sm:items-center lg:flex">
-            <ButtonLink cta={hero.primaryCta} variant="primary">
-              <span className="inline-flex items-center gap-2">
-                {hero.primaryCta.label}
-                <ArrowRight className="h-4 w-4" />
-              </span>
-            </ButtonLink>
+            <ButtonLink cta={hero.primaryCta} variant="primary" />
             <ButtonLink cta={hero.secondaryCta} variant="secondary" />
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-[28rem] sm:max-w-[31rem] lg:ml-auto lg:mr-0 lg:max-w-[33rem] xl:max-w-[35rem]">
+        <div className="relative mx-auto -mt-8 w-full max-w-[28rem] sm:mt-0 sm:max-w-[31rem] lg:ml-auto lg:mr-0 lg:max-w-[33rem] xl:max-w-[35rem]">
           <div
             aria-hidden="true"
             className="absolute -right-6 top-8 hidden h-44 w-44 rounded-full bg-glow/45 blur-3xl sm:block"
@@ -87,13 +79,11 @@ export function HeroSection({ hero }: HeroSectionProps) {
             ) : null}
           </div>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:hidden">
-          <ButtonLink cta={hero.primaryCta} variant="primary">
-            <span className="inline-flex items-center gap-2">
-              {hero.primaryCta.label}
-              <ArrowRight className="h-4 w-4" />
-            </span>
-          </ButtonLink>
+        <p className="-mt-12 text-left text-base leading-7 text-ink-muted sm:hidden">
+          {hero.description}
+        </p>
+        <div className="-mt-10 flex flex-row items-center justify-center gap-3 lg:hidden">
+          <ButtonLink cta={hero.primaryCta} variant="primary" />
           <ButtonLink cta={hero.secondaryCta} variant="secondary" />
         </div>
       </div>
