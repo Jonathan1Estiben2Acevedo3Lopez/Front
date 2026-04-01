@@ -3,14 +3,18 @@ import { classNames } from '@/lib/classNames';
 type SectionHeadingProps = {
   align?: 'center' | 'left';
   description?: string;
+  descriptionClassName?: string;
   eyebrow?: string;
+  titleClassName?: string;
   title: string;
 };
 
 export function SectionHeading({
   align = 'left',
   description,
+  descriptionClassName,
   eyebrow,
+  titleClassName,
   title,
 }: SectionHeadingProps) {
   return (
@@ -25,11 +29,18 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="font-headline text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+      <h2
+        className={classNames(
+          'font-headline text-3xl font-extrabold tracking-tight text-ink sm:text-4xl',
+          titleClassName,
+        )}
+      >
         {title}
       </h2>
       {description ? (
-        <p className="text-base leading-7 text-ink-muted sm:text-lg">{description}</p>
+        <p className={classNames('text-base leading-7 text-ink-muted sm:text-lg', descriptionClassName)}>
+          {description}
+        </p>
       ) : null}
     </div>
   );

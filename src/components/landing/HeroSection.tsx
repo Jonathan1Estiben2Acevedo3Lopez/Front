@@ -25,7 +25,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
                 <span className="min-w-0">{hero.badge}</span>
               </div>
             </div>
-            <h1 className="mx-auto max-w-3xl text-center font-headline text-4xl font-extrabold leading-[1.04] tracking-tight text-ink sm:text-5xl lg:mx-0 lg:text-left lg:text-6xl">
+            <h1 className="mx-auto max-w-[20ch] text-center font-headline text-[clamp(1.7rem,8vw,2.55rem)] font-extrabold leading-[1.1] tracking-tight text-ink [text-wrap:balance] sm:max-w-3xl sm:text-5xl sm:leading-[1.06] lg:mx-0 lg:text-left lg:text-6xl lg:leading-[1.04]">
               {hero.titleStart}{' '}
               <span className="text-primary">{hero.titleAccent}</span> {hero.titleEnd}
             </h1>

@@ -25,7 +25,10 @@ export function UniversityPartnersSection({
   universities,
 }: UniversityPartnersSectionProps) {
   return (
-    <section className="py-20 sm:py-24" id="universities">
+    <section
+      className="py-20 [scroll-margin-top:1.25rem] sm:[scroll-margin-top:0] sm:pt-24 sm:pb-16 lg:pb-12"
+      id="universities"
+    >
       <div className="mx-auto max-w-layout px-4 sm:px-6 lg:px-8">
         <SectionHeading
           align="center"
