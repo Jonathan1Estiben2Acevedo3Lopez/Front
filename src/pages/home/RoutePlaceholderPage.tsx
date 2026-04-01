@@ -6,15 +6,10 @@ import { LogoMark } from '@/components/ui/LogoMark';
 import { Seo } from '@/components/ui/Seo';
 
 type RoutePlaceholderPageProps = {
-  kind: 'login' | 'register';
+  kind: 'register';
 };
 
 const routeCopy = {
-  login: {
-    description:
-      'La ruta ya está definida en el front, pero la experiencia de autenticación se conectará en la siguiente fase.',
-    title: 'Inicio de sesión en preparación',
-  },
   register: {
     description:
       'La ruta de registro ya quedó preparada para conectar el siguiente frente de producto sin rehacer la navegación.',
@@ -24,10 +19,11 @@ const routeCopy = {
 
 export function RoutePlaceholderPage({ kind }: RoutePlaceholderPageProps) {
   const copy = routeCopy[kind];
-  const secondaryCta: CtaTarget =
-    kind === 'login'
-      ? { kind: 'internal', label: 'Crear cuenta', to: ROUTES.register }
-      : { kind: 'internal', label: 'Iniciar sesión', to: ROUTES.login };
+  const secondaryCta: CtaTarget = {
+    kind: 'internal',
+    label: 'Iniciar sesión',
+    to: ROUTES.login,
+  };
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-12">

@@ -3,6 +3,8 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 
 import { ROUTES } from '@/constants/routes';
+import { ForgotPasswordPage } from '@/pages/auth/forgot-password/ForgotPasswordPage';
+import { LoginPage } from '@/pages/auth/login/LoginPage';
 import { HomePage } from '@/pages/home/HomePage';
 import { NotFoundPage } from '@/pages/home/NotFoundPage';
 import { RoutePlaceholderPage } from '@/pages/home/RoutePlaceholderPage';
@@ -15,12 +17,16 @@ function renderApp(initialEntries: string[] = [ROUTES.home]) {
         path: ROUTES.home,
       },
       {
-        element: <RoutePlaceholderPage kind="login" />,
+        element: <LoginPage />,
         path: ROUTES.login,
       },
       {
         element: <RoutePlaceholderPage kind="register" />,
         path: ROUTES.register,
+      },
+      {
+        element: <ForgotPasswordPage />,
+        path: ROUTES.forgotPassword,
       },
       {
         element: <NotFoundPage />,
@@ -68,11 +74,20 @@ describe('HomePage', () => {
     });
   });
 
-  it('renderiza la ruta futura de inicio de sesion', () => {
+  it('prepara los enlaces de iniciar sesión hacia la ruta de login', () => {
+    renderApp();
+
+    const loginLinks = screen.getAllByRole('link', { name: /iniciar sesión/i });
+
+    expect(loginLinks.length).toBeGreaterThan(0);
+    loginLinks.forEach((link) => {
+      expect(link).toHaveAttribute('href', ROUTES.login);
+    });
+  });
+
+  it('renderiza la ruta de inicio de sesión', () => {
     renderApp([ROUTES.login]);
 
-    expect(
-      screen.getByRole('heading', { level: 1, name: /inicio de sesi.n en preparaci.n/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /bienvenido/i })).toBeInTheDocument();
   });
 });

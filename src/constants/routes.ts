@@ -1,4 +1,5 @@
 export const ROUTES = {
+  forgotPassword: '/recuperar-contrasena',
   home: '/',
   login: '/login',
   register: '/registro',

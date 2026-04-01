@@ -71,3 +71,60 @@ export type LandingContent = {
   steps: StepItem[];
   universities: UniversityItem[];
 };
+
+export type AuthMeta = {
+  description: string;
+  title: string;
+};
+
+export type LoginFieldCopy = {
+  label: string;
+  placeholder: string;
+};
+
+export type LoginContent = {
+  email: LoginFieldCopy & {
+    invalidMessage: string;
+    requiredMessage: string;
+  };
+  forgotPasswordCta: CtaTarget;
+  generalErrorMessage: string;
+  meta: AuthMeta;
+  password: LoginFieldCopy & {
+    hidePasswordLabel: string;
+    requiredMessage: string;
+    showPasswordLabel: string;
+  };
+  registerCta: CtaTarget;
+  registerPrompt: string;
+  submitLabel: string;
+  subtitle: string;
+  title: string;
+};
+
+export type AuthPlaceholderContent = {
+  description: string;
+  eyebrow: string;
+  meta: AuthMeta;
+  primaryCta: CtaTarget;
+  secondaryCta: CtaTarget;
+  title: string;
+};
+
+export type AuthContent = {
+  forgotPassword: AuthPlaceholderContent;
+  login: LoginContent;
+};
+
+export type LoginFormValues = {
+  email: string;
+  password: string;
+};
+
+export type LoginFormErrors = Partial<Record<'email' | 'password', string>>;
+
+export type LoginFormState = {
+  errors: LoginFormErrors;
+  generalError: string | null;
+  values: LoginFormValues;
+};

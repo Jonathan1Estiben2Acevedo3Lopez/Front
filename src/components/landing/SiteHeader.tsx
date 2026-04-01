@@ -100,7 +100,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
         </div>
         {isMenuOpen ? (
           <div
-            className="mt-3 rounded-[1.75rem] bg-white/92 p-5 shadow-float backdrop-blur-xl md:hidden"
+            className="mt-3 rounded-[1.75rem] bg-white/74 p-5 shadow-float backdrop-blur-2xl md:hidden"
             id="mobile-navigation"
           >
             <nav className="flex flex-col gap-3" aria-label="Navegación móvil">
