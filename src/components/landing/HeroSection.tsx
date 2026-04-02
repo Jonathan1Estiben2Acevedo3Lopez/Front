@@ -9,6 +9,10 @@ type HeroSectionProps = {
   hero: LandingContent['hero'];
 };
 
+const heroImagePriorityProps = {
+  fetchpriority: 'high',
+} as Record<string, string>;
+
 export function HeroSection({ hero }: HeroSectionProps) {
   return (
     <section className="relative overflow-hidden pb-20 pt-3 sm:pb-24 sm:pt-5 lg:pb-28 lg:pt-6">
@@ -50,6 +54,7 @@ export function HeroSection({ hero }: HeroSectionProps) {
             />
             <div className="relative z-10 mx-auto w-[88%] rounded-[1.85rem] bg-surface-low p-3 sm:w-[86%] sm:p-5">
               <img
+                {...heroImagePriorityProps}
                 alt={hero.image.alt}
                 className="aspect-[9/10] w-full rounded-[1.45rem] object-cover"
                 decoding="async"

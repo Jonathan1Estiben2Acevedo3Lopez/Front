@@ -1,31 +1,44 @@
 import { createBrowserRouter } from 'react-router-dom';
 
 import { ROUTES } from '@/constants/routes';
-import { ForgotPasswordPage } from '@/pages/auth/forgot-password/ForgotPasswordPage';
-import { LoginPage } from '@/pages/auth/login/LoginPage';
 import { HomePage } from '@/pages/home/HomePage';
-import { NotFoundPage } from '@/pages/home/NotFoundPage';
-import { RoutePlaceholderPage } from '@/pages/home/RoutePlaceholderPage';
 
 export const router = createBrowserRouter([
   {
-    element: <HomePage />,
     path: ROUTES.home,
+    Component: HomePage,
   },
   {
-    element: <LoginPage />,
     path: ROUTES.login,
+    lazy: async () => {
+      const { LoginPage } = await import('@/pages/auth/login/LoginPage');
+      return { Component: LoginPage };
+    },
   },
   {
-    element: <RoutePlaceholderPage kind="register" />,
     path: ROUTES.register,
+    lazy: async () => {
+      const { RoutePlaceholderPage } = await import('@/pages/home/RoutePlaceholderPage');
+
+      function RegisterPlaceholder() {
+        return <RoutePlaceholderPage kind="register" />;
+      }
+
+      return { Component: RegisterPlaceholder };
+    },
   },
   {
-    element: <ForgotPasswordPage />,
     path: ROUTES.forgotPassword,
+    lazy: async () => {
+      const { ForgotPasswordPage } = await import('@/pages/auth/forgot-password/ForgotPasswordPage');
+      return { Component: ForgotPasswordPage };
+    },
   },
   {
-    element: <NotFoundPage />,
     path: '*',
+    lazy: async () => {
+      const { NotFoundPage } = await import('@/pages/home/NotFoundPage');
+      return { Component: NotFoundPage };
+    },
   },
 ]);

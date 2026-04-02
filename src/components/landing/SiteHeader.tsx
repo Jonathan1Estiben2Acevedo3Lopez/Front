@@ -59,7 +59,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
       <div className="mx-auto max-w-layout px-4 pt-2 sm:px-6 sm:pt-3 lg:px-8">
         <div className="rounded-full bg-white/82 px-4 py-3 shadow-ambient backdrop-blur-xl sm:px-6">
           <div className="flex items-center justify-between gap-4">
-            <a href="#top" aria-label="Ir al inicio">
+            <a href="#top">
               <LogoMark />
             </a>
             <nav

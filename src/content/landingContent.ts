@@ -1,4 +1,4 @@
-import heroIllustration from '@/assets/images/Imagen_pagina.webp';
+import heroIllustration from '@/assets/images/Imagen_pagina_960.jpg';
 import { ROUTES } from '@/constants/routes';
 
 import type { LandingContent } from './types';
@@ -16,9 +16,9 @@ export const landingContent: LandingContent = {
     highlights: [],
     image: {
       alt: 'Sillón odontológico en un entorno clínico luminoso y sereno.',
-      height: 1200,
+      height: 1066,
       src: heroIllustration,
-      width: 1080,
+      width: 960,
     },
     primaryCta: {
       kind: 'internal',

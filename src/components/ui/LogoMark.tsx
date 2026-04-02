@@ -1,4 +1,3 @@
-import logoPlatform from '@/assets/images/Logo_plataforma.webp';
 import { classNames } from '@/lib/classNames';
 
 type LogoMarkProps = {
@@ -14,7 +13,7 @@ export function LogoMark({ className, compact = false }: LogoMarkProps) {
         className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-ambient ring-1 ring-slate-200/70"
       >
         <img
-          src={logoPlatform}
+          src="/Logo_plataforma.ico"
           alt=""
           className="h-full w-full object-cover"
           decoding="async"
