@@ -56,7 +56,7 @@ async function fillValidRegisterForm(
   await user.type(screen.getByLabelText(/^apellidos$/i), 'Perez');
   await user.selectOptions(screen.getByLabelText(/^tipo de documento$/i), 'document-cc');
   await user.type(screen.getByLabelText(/n.mero de documento$/i), '123456789');
-  await user.click(screen.getByLabelText('FEMENINO'));
+  await user.selectOptions(screen.getByLabelText(/^sexo$/i), 'FEMENINO');
   fireEvent.change(screen.getByLabelText(/fecha de nacimiento/i), { target: { value: birthDate } });
   await user.selectOptions(screen.getByLabelText(/^ciudad$/i), 'city-bogota');
   await screen.findByRole('option', { name: /suba/i });
@@ -171,9 +171,10 @@ describe('Auth pages', () => {
   it('renderiza exactamente las opciones de sexo esperadas', () => {
     renderAuthApp({ initialEntries: [ROUTES.register] });
 
-    expect(screen.getByLabelText('FEMENINO')).toBeInTheDocument();
-    expect(screen.getByLabelText('MASCULINO')).toBeInTheDocument();
-    expect(screen.getByLabelText('OTRO')).toBeInTheDocument();
+    expect(screen.getByLabelText(/^sexo$/i)).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'FEMENINO' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'MASCULINO' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'OTRO' })).toBeInTheDocument();
   });
 
   it('muestra y oculta el bloque de tutor segun la edad del paciente', async () => {

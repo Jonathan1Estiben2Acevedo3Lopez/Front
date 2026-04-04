@@ -66,8 +66,6 @@ export const authContent: AuthContent = {
       title: 'Contacto y acceso',
     },
     locationSection: {
-      description:
-        'Estos cat\u00E1logos quedar\u00E1n conectados a base de datos en la integraci\u00F3n de backend sin rehacer esta interfaz.',
       title: 'Ubicaci\u00F3n',
     },
     loginCta: {
@@ -166,7 +164,7 @@ export const authContent: AuthContent = {
     },
     personalSection: {
       description:
-        'Completa la informaci\u00F3n del paciente para iniciar el proceso de vinculaci\u00F3n.',
+        'Completa la informaci\u00F3n para iniciar el proceso de vinculaci\u00F3n.',
       title: 'Informaci\u00F3n personal',
     },
     privacyConsent: {
@@ -220,8 +218,8 @@ export const authContent: AuthContent = {
     },
     tutorSection: {
       description:
-        'Esta secci\u00F3n aparece cuando la fecha de nacimiento indica que el paciente es menor de edad.',
-      title: 'Tutor legal / responsable',
+        'Se requiere un tutor responsable ya que eres menor de edad.',
+      title: 'Tutor responsable',
     },
   },
   verifyEmail: {

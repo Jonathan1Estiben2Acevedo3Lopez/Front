@@ -281,7 +281,7 @@ function CheckboxField({
     <div className="space-y-2">
       <label
         className={classNames(
-          'flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3 text-sm transition-colors duration-300',
+          'flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-3 text-[13px] transition-colors duration-300 sm:text-sm',
           error
             ? 'border-rose-300 bg-rose-50/80 text-rose-900'
             : 'border-slate-200/80 bg-white/75 text-ink hover:border-primary/25',
@@ -298,7 +298,7 @@ function CheckboxField({
           onBlur={onBlur}
           onChange={(event) => onChange(event.target.checked)}
         />
-        <span className="leading-6">{label}</span>
+        <span className="leading-5">{label}</span>
       </label>
       {error ? (
         <p
@@ -703,8 +703,6 @@ function createEmptyCatalogState<T>(status: AsyncCatalogState<T>['status']): Asy
 
 function getDependentFields(field: RegisterFormField) {
   switch (field) {
-    case 'birthDate':
-      return tutorFieldNames;
     case 'cityId':
       return ['localityId'] satisfies RegisterFormField[];
     case 'password':
@@ -990,6 +988,21 @@ export function RegisterPage({
     documentTypesState.error
       ? documentTypesState.error
       : undefined;
+  const tutorDocumentTypeOptions = documentTypesState.options.filter((option) => option.code === 'CC');
+  const tutorDocumentTypePlaceholder =
+    documentTypesState.status === 'loading'
+      ? content.tutorFields.documentType.loadingMessage
+      : documentTypesState.status === 'error'
+        ? content.tutorFields.documentType.errorMessage
+        : tutorDocumentTypeOptions.length === 0
+          ? content.tutorFields.documentType.emptyMessage
+          : content.tutorFields.documentType.placeholder;
+  const tutorDocumentTypeHelpText =
+    !formState.errors.tutorDocumentTypeId &&
+    documentTypesState.status === 'error' &&
+    documentTypesState.error
+      ? documentTypesState.error
+      : undefined;
   const cityPlaceholder =
     citiesState.status === 'loading'
       ? content.patientFields.city.loadingMessage
@@ -1026,7 +1039,7 @@ export function RegisterPage({
         noIndex
         title={content.meta.title}
       />
-      <AuthCard className="w-full max-w-[min(72rem,calc(100vw-1rem))] rounded-[1.8rem] px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+      <AuthCard className="w-full max-w-[min(64rem,calc(100vw-1rem))] rounded-[1.8rem] px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
         <div className="space-y-8">
           <div className="space-y-3 text-center lg:text-left">
             <p className="text-[11px] font-black uppercase tracking-[0.28em] text-primary">
@@ -1241,7 +1254,7 @@ export function RegisterPage({
             </section>
 
             {showTutor ? (
-              <section className="rounded-[1.6rem] border border-primary/20 bg-primary-soft/35 p-5 shadow-float sm:p-6">
+              <section className="rounded-[1.6rem] border border-slate-200/80 bg-white/70 p-5 shadow-float sm:p-6">
                 <SectionHeader
                   description={content.tutorSection.description}
                   title={content.tutorSection.title}
@@ -1271,15 +1284,15 @@ export function RegisterPage({
                   />
                   <SelectField
                     disabled={
-                      documentTypesState.status !== 'ready' || documentTypesState.options.length === 0
+                      documentTypesState.status !== 'ready' || tutorDocumentTypeOptions.length === 0
                     }
                     error={formState.errors.tutorDocumentTypeId}
-                    helpText={documentTypeHelpText}
+                    helpText={tutorDocumentTypeHelpText}
                     id={fieldIds.tutorDocumentTypeId}
                     label={content.tutorFields.documentType.label}
                     name="tutorDocumentTypeId"
-                    options={documentTypesState.options}
-                    placeholder={documentTypePlaceholder}
+                    options={tutorDocumentTypeOptions}
+                    placeholder={tutorDocumentTypePlaceholder}
                     value={formState.values.tutorDocumentTypeId}
                     onBlur={() => handleFieldBlur('tutorDocumentTypeId')}
                     onChange={(value) => updateFieldValue('tutorDocumentTypeId', value)}
@@ -1347,7 +1360,13 @@ export function RegisterPage({
               </div>
             </section>
 
-            <div className="flex flex-col gap-4 border-t border-slate-200/70 pt-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col items-center gap-4 border-t border-slate-200/70 pt-2 text-center">
+              <button
+                className="inline-flex min-w-[14rem] items-center justify-center rounded-xl bg-brand-gradient px-6 py-3 font-headline text-[15px] font-extrabold text-white shadow-ambient transition-all duration-300 hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15 sm:text-base"
+                type="submit"
+              >
+                {content.submitLabel}
+              </button>
               <p className="text-sm text-ink-muted">
                 {content.loginPrompt}{' '}
                 <Link
@@ -1357,12 +1376,6 @@ export function RegisterPage({
                   {content.loginCta.label}
                 </Link>
               </p>
-              <button
-                className="inline-flex min-w-[14rem] items-center justify-center rounded-xl bg-brand-gradient px-6 py-3 font-headline text-[15px] font-extrabold text-white shadow-ambient transition-all duration-300 hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15 sm:text-base"
-                type="submit"
-              >
-                {content.submitLabel}
-              </button>
             </div>
           </form>
         </div>
