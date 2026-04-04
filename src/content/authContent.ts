@@ -6,7 +6,29 @@ export const authContent: AuthContent = {
   forgotPassword: {
     description:
       'La recuperación de contraseña quedará conectada en la siguiente fase de autenticación, sin rehacer esta experiencia visual.',
-    eyebrow: 'Ruta preparada para crecer',
+    blockedMessagePrefix: 'Demasiados intentos fallidos. Inténtalo nuevamente en',
+    changePasswordLabel: 'Cambiar contraseña',
+    changePasswordSubmittingLabel: 'Cambiando contraseña...',
+    codeExpiredMessage: 'El código expiró. Solicita uno nuevo para continuar.',
+    codeField: {
+      invalidMessage: 'Ingresa un código válido de 6 dígitos.',
+      label: 'Código de verificación',
+      placeholder: '•',
+      requiredMessage: 'Debes ingresar el código de 6 dígitos.',
+    },
+    codeInstructionsPrefix: 'Ingresa el código de seis dígitos enviado a',
+    codeValidatedMessage: 'Código validado. Ya puedes definir una nueva contraseña.',
+    cooldownMessage: 'Podrás solicitar un nuevo código en',
+    emailField: {
+      invalidMessage: 'Ingresa un correo electrónico válido',
+      label: 'Correo electrónico',
+      placeholder: 'nombre@correo.com',
+      requiredMessage: 'El correo electrónico es obligatorio',
+    },
+    emailStepSuccessMessage:
+      'Se procesó la solicitud y, si aplica, se envió un código de recuperación.',
+    expiryMessagePrefix: 'El código vence en',
+    invalidCodeMessage: 'El código ingresado no es correcto. Verifica e inténtalo nuevamente.',
     meta: {
       description:
         'Docqee prepara la recuperación de contraseña para futuras fases de autenticación.',

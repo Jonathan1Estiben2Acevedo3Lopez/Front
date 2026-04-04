@@ -1,6 +1,6 @@
 import { Mail } from 'lucide-react';
 import type { FormEvent } from 'react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { AuthCard } from '@/components/auth/AuthCard';
@@ -11,6 +11,10 @@ import { ROUTES } from '@/constants/routes';
 import { authContent } from '@/content/authContent';
 import type { LoginFormErrors, LoginFormState, LoginFormValues } from '@/content/types';
 import { classNames } from '@/lib/classNames';
+import {
+  clearPasswordResetSuccessNotice,
+  readPasswordResetSuccessNotice,
+} from '@/lib/forgotPasswordService';
 
 const initialValues: LoginFormValues = {
   email: '',
@@ -65,6 +69,15 @@ export function LoginPage() {
     generalError: null,
     values: initialValues,
   });
+  const [successNotice, setSuccessNotice] = useState(() => {
+    const message = readPasswordResetSuccessNotice();
+
+    if (message) {
+      clearPasswordResetSuccessNotice();
+    }
+
+    return message;
+  });
   const [showPassword, setShowPassword] = useState(false);
   const emailInputRef = useRef<HTMLInputElement>(null);
   const passwordInputRef = useRef<HTMLInputElement>(null);
@@ -76,6 +89,20 @@ export function LoginPage() {
       : ROUTES.forgotPassword;
   const registerPath =
     content.registerCta.kind === 'internal' ? content.registerCta.to : ROUTES.register;
+
+  useEffect(() => {
+    if (!successNotice) {
+      return undefined;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setSuccessNotice(null);
+    }, 4500);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, [successNotice]);
 
   const updateFieldValue = <K extends keyof LoginFormValues>(
     field: K,
@@ -262,6 +289,16 @@ export function LoginPage() {
                   role="alert"
                 >
                   {formState.generalError}
+                </div>
+              ) : null}
+
+              {successNotice ? (
+                <div
+                  aria-live="polite"
+                  className="rounded-xl bg-emerald-50 px-3.5 py-2.5 text-[11px] font-medium text-emerald-700 sm:text-xs"
+                  role="status"
+                >
+                  {successNotice}
                 </div>
               ) : null}
 

@@ -242,6 +242,120 @@ export type AuthPlaceholderContent = {
   title: string;
 };
 
+export type AuthActionStatus = 'error' | 'idle' | 'submitting' | 'success';
+
+export type ForgotPasswordFlowStep = 'code' | 'email' | 'password';
+
+export type ForgotPasswordRequestCodeFailureReason = 'rate_limited' | 'unexpected';
+
+export type ForgotPasswordVerifyCodeFailureReason =
+  | 'attempts_exceeded'
+  | 'blocked'
+  | 'expired'
+  | 'invalid'
+  | 'invalid_format'
+  | 'unexpected';
+
+export type ForgotPasswordResetPasswordFailureReason =
+  | 'code_expired'
+  | 'code_invalid'
+  | 'password_invalid'
+  | 'session_invalid'
+  | 'unexpected';
+
+export type ForgotPasswordRequestCodeInput = {
+  email: string;
+};
+
+export type ForgotPasswordVerifyCodeInput = {
+  code: string;
+  email: string;
+};
+
+export type ForgotPasswordResetPasswordInput = {
+  code: string;
+  email: string;
+  password: string;
+};
+
+export type ForgotPasswordRequestCodeResult =
+  | {
+      cooldownSeconds: number;
+      expiresAt: number;
+      ok: true;
+    }
+  | {
+      cooldownSeconds?: number;
+      ok: false;
+      reason: ForgotPasswordRequestCodeFailureReason;
+    };
+
+export type ForgotPasswordVerifyCodeResult =
+  | {
+      ok: true;
+    }
+  | {
+      blockedSeconds?: number;
+      ok: false;
+      reason: ForgotPasswordVerifyCodeFailureReason;
+    };
+
+export type ForgotPasswordResetPasswordResult =
+  | {
+      ok: true;
+    }
+  | {
+      ok: false;
+      reason: ForgotPasswordResetPasswordFailureReason;
+    };
+
+export type ForgotPasswordService = {
+  requestResetCode:
+    (input: ForgotPasswordRequestCodeInput) =>
+      Promise<ForgotPasswordRequestCodeResult> | ForgotPasswordRequestCodeResult;
+  resendResetCode:
+    (input: ForgotPasswordRequestCodeInput) =>
+      Promise<ForgotPasswordRequestCodeResult> | ForgotPasswordRequestCodeResult;
+  resetPassword:
+    (input: ForgotPasswordResetPasswordInput) =>
+      Promise<ForgotPasswordResetPasswordResult> | ForgotPasswordResetPasswordResult;
+  verifyResetCode:
+    (input: ForgotPasswordVerifyCodeInput) =>
+      Promise<ForgotPasswordVerifyCodeResult> | ForgotPasswordVerifyCodeResult;
+};
+
+export type ForgotPasswordContent = {
+  blockedMessagePrefix: string;
+  changePasswordLabel: string;
+  changePasswordSubmittingLabel: string;
+  codeExpiredMessage: string;
+  codeField: VerifyEmailCodeFieldCopy;
+  codeInstructionsPrefix: string;
+  codeValidatedMessage: string;
+  cooldownMessage: string;
+  description: string;
+  emailField: RegisterEmailFieldCopy;
+  emailStepSuccessMessage: string;
+  expiryMessagePrefix: string;
+  invalidCodeMessage: string;
+  loginCta: CtaTarget;
+  meta: AuthMeta;
+  password: RegisterPasswordFieldCopy;
+  passwordResetUnexpectedMessage: string;
+  resendCodeLabel: string;
+  resendCodeSubmittingLabel: string;
+  sendCodeLabel: string;
+  sendCodeSubmittingLabel: string;
+  sessionInvalidMessage: string;
+  successFlashMessage: string;
+  title: string;
+  tooManyAttemptsMessagePrefix: string;
+  unexpectedRequestMessage: string;
+  unexpectedVerificationMessage: string;
+  verifyCodeLabel: string;
+  verifyCodeSubmittingLabel: string;
+};
+
 export type VerifyEmailCodeFieldCopy = {
   invalidMessage: string;
   label: string;
@@ -317,7 +431,7 @@ export type VerifyEmailContent = {
 };
 
 export type AuthContent = {
-  forgotPassword: AuthPlaceholderContent;
+  forgotPassword: Partial<AuthPlaceholderContent> & Partial<ForgotPasswordContent>;
   login: LoginContent;
   register: RegisterContent;
   verifyEmail: VerifyEmailContent;
@@ -409,4 +523,30 @@ export type VerifyEmailFormState = {
   status: VerifyEmailResultStatus;
   statusMessage: string | null;
   values: VerifyEmailFormValues;
+};
+
+export type ForgotPasswordFormValues = {
+  codeDigits: string[];
+  confirmPassword: string;
+  draftEmail: string;
+  password: string;
+};
+
+export type ForgotPasswordFormErrors = Partial<
+  Record<'code' | 'confirmPassword' | 'draftEmail' | 'password', string | undefined>
+>;
+
+export type ForgotPasswordFormState = {
+  codeVerificationStatus: AuthActionStatus;
+  email: string;
+  emailRequestStatus: AuthActionStatus;
+  errors: ForgotPasswordFormErrors;
+  messages: {
+    code: string | null;
+    email: string | null;
+    password: string | null;
+  };
+  passwordResetStatus: AuthActionStatus;
+  step: ForgotPasswordFlowStep;
+  values: ForgotPasswordFormValues;
 };

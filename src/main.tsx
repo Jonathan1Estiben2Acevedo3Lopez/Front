@@ -4,6 +4,7 @@ import { RouterProvider } from 'react-router-dom';
 
 import { AppProviders } from '@/app/providers/AppProviders';
 import { router } from '@/app/router/router';
+import { RouteLoadingFallback } from '@/components/ui/RouteLoadingFallback';
 
 import '@/styles/index.css';
 
@@ -17,6 +18,7 @@ createRoot(rootElement).render(
   <StrictMode>
     <AppProviders>
       <RouterProvider
+        fallbackElement={<RouteLoadingFallback />}
         future={{ v7_startTransition: true }}
         router={router}
       />

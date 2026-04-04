@@ -12,6 +12,10 @@ import { RegisterPage } from '@/pages/auth/register/RegisterPage';
 import { VerifyEmailPage } from '@/pages/auth/verify-email/VerifyEmailPage';
 import { HomePage } from '@/pages/home/HomePage';
 import { NotFoundPage } from '@/pages/home/NotFoundPage';
+import {
+  persistForgotPasswordRecoverySession,
+  readForgotPasswordRecoverySession,
+} from '@/lib/forgotPasswordService';
 import { persistVerifyEmailCooldown } from '@/lib/verifyEmailService';
 
 function renderAuthApp({
@@ -71,6 +75,14 @@ async function fillValidRegisterForm(
   await user.type(screen.getByLabelText(/confirmar contrase.a/i), password);
   await user.click(screen.getByLabelText(/acepto los t.rminos y condiciones/i));
   await user.click(screen.getByLabelText(/autorizo el tratamiento de mis datos/i));
+}
+
+async function requestForgotPasswordCode(
+  user: ReturnType<typeof userEvent.setup>,
+  email = 'paciente@correo.com',
+) {
+  await user.type(screen.getByLabelText(/correo electr.nico/i), email);
+  await user.click(screen.getByRole('button', { name: /enviar c.digo/i }));
 }
 
 describe('Auth pages', () => {
@@ -142,15 +154,121 @@ describe('Auth pages', () => {
     );
   });
 
-  it('renderiza la ruta futura de recuperacion de contrasena', () => {
+  it('renderiza la pantalla real de recuperacion de contrasena', () => {
     renderAuthApp({ initialEntries: [ROUTES.forgotPassword] });
 
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /recuperaci.n de contrase.a en preparaci.n/i,
+        name: /recuperar contrase.a/i,
       }),
     ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /enviar c.digo/i })).toBeInTheDocument();
+  });
+
+  it('con correo valido avanza al paso de codigo sin revelar si la cuenta existe', async () => {
+    const user = userEvent.setup();
+
+    renderAuthApp({ initialEntries: [ROUTES.forgotPassword] });
+    await requestForgotPasswordCode(user);
+
+    expect(await screen.findByText(/si aplica, se envi. un c.digo de recuperaci.n/i)).toBeInTheDocument();
+    expect(screen.getAllByLabelText(/c.digo de verificaci.n: d.gito/i)).toHaveLength(6);
+  });
+
+  it('un codigo incorrecto incrementa intentos y no habilita la nueva contrasena', async () => {
+    const user = userEvent.setup();
+
+    renderAuthApp({ initialEntries: [ROUTES.forgotPassword] });
+    await requestForgotPasswordCode(user);
+
+    const firstCodeInput = screen.getAllByLabelText(/c.digo de verificaci.n: d.gito/i)[0]!;
+    await user.click(firstCodeInput);
+    await user.paste('000000');
+    await user.click(screen.getByRole('button', { name: /validar c.digo/i }));
+
+    expect(await screen.findByText(/el c.digo ingresado no es correcto/i)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/nueva contrase.a/i)).not.toBeInTheDocument();
+  });
+
+  it('bloquea temporalmente el codigo tras demasiados intentos fallidos', async () => {
+    const user = userEvent.setup();
+
+    renderAuthApp({ initialEntries: [ROUTES.forgotPassword] });
+    await requestForgotPasswordCode(user);
+
+    const firstCodeInput = screen.getAllByLabelText(/c.digo de verificaci.n: d.gito/i)[0]!;
+    await user.click(firstCodeInput);
+    await user.paste('000000');
+
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      await user.click(screen.getByRole('button', { name: /validar c.digo/i }));
+    }
+
+    expect(await screen.findByText(/superaste el n.mero de intentos permitidos/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /validar c.digo/i })).toBeDisabled();
+  });
+
+  it('si cambia el correo, reinicia toda la sesion de recuperacion', async () => {
+    const user = userEvent.setup();
+
+    renderAuthApp({ initialEntries: [ROUTES.forgotPassword] });
+    await requestForgotPasswordCode(user, 'correo-a@docqee.com');
+
+    expect(readForgotPasswordRecoverySession()?.email).toBe('correo-a@docqee.com');
+
+    const emailInput = screen.getByLabelText(/correo electr.nico/i);
+    await user.clear(emailInput);
+    await user.type(emailInput, 'correo-b@docqee.com');
+
+    expect(screen.queryByRole('button', { name: /validar c.digo/i })).not.toBeInTheDocument();
+    expect(readForgotPasswordRecoverySession()).toBeNull();
+  });
+
+  it('entra siempre limpio a recuperar contrasena aunque exista una sesion previa', async () => {
+    persistForgotPasswordRecoverySession({
+      attemptCount: 0,
+      blockedUntil: null,
+      code: '123456',
+      codeValidated: false,
+      cooldownUntil: Date.now() - 1000,
+      email: 'paciente@correo.com',
+      expiresAt: Date.now() - 1000,
+    });
+
+    renderAuthApp({ initialEntries: [ROUTES.forgotPassword] });
+
+    await waitFor(() => {
+      expect(readForgotPasswordRecoverySession()).toBeNull();
+    });
+
+    expect(screen.getByLabelText(/correo electr.nico/i)).toHaveValue('');
+    expect(screen.queryByRole('button', { name: /reenviar c.digo/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /validar c.digo/i })).not.toBeInTheDocument();
+  });
+
+  it('con flujo valido completo cambia la contrasena y redirige a login con mensaje de exito', async () => {
+    const user = userEvent.setup();
+
+    renderAuthApp({ initialEntries: [ROUTES.forgotPassword] });
+    await requestForgotPasswordCode(user);
+
+    const storedCode = readForgotPasswordRecoverySession()?.code ?? '';
+    expect(storedCode).toBeTruthy();
+
+    const firstCodeInput = screen.getAllByLabelText(/c.digo de verificaci.n: d.gito/i)[0]!;
+    await user.click(firstCodeInput);
+    await user.paste(storedCode);
+    await user.click(screen.getByRole('button', { name: /validar c.digo/i }));
+
+    expect(await screen.findByLabelText(/^nueva contrase.a$/i)).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText(/^nueva contrase.a$/i), 'ClaveSegura1!');
+    await user.type(screen.getByLabelText(/confirmar nueva contrase.a/i), 'ClaveSegura1!');
+    await user.click(screen.getByRole('button', { name: /cambiar contrase.a/i }));
+
+    expect(await screen.findByRole('heading', { level: 1, name: /bienvenido/i })).toBeInTheDocument();
+    expect(screen.getByText(/contrase.a cambiada correctamente/i)).toBeInTheDocument();
   });
 
   it('renderiza la ruta real de registro con sus campos principales', async () => {
