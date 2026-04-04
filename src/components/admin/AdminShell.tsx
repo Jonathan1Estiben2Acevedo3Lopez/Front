@@ -53,39 +53,36 @@ export function AdminShell({ children }: AdminShellProps) {
   }, [isSidebarCollapsed]);
 
   return (
-    <div className="relative h-screen overflow-hidden bg-surface">
-      <div
-        aria-hidden="true"
-        className="absolute left-[-8%] top-[-4%] h-[18rem] w-[18rem] rounded-full bg-primary-soft/12 blur-[130px] sm:h-[24rem] sm:w-[24rem]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute right-[-10%] top-[8%] h-[18rem] w-[18rem] rounded-full bg-glow/25 blur-[130px] sm:h-[24rem] sm:w-[24rem]"
-      />
+    <div className="relative h-screen overflow-hidden bg-[#f4f8ff]">
       <a className="skip-link" href="#admin-main-content">
         Saltar al contenido principal
       </a>
       <div className="relative z-10 mx-auto flex h-full max-w-[98rem] flex-col px-4 py-4 sm:px-6 lg:px-8">
-        <div className="flex min-h-0 flex-1 flex-col gap-4">
-          <header className="rounded-[1.5rem] bg-white/88 px-4 py-2.5 shadow-ambient backdrop-blur-sm sm:px-5 sm:py-3 lg:px-6">
-            <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden rounded-[2.25rem] bg-[#f4f8ff] p-1 sm:p-1.5">
+          <header className="overflow-hidden rounded-[1.5rem] bg-[#ffffff] px-4 py-2 shadow-ambient backdrop-blur-sm sm:px-5 sm:py-2.5 lg:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="-translate-y-0.5 min-w-0">
                 <Link
                   aria-label="Volver al inicio"
-                  className="shrink-0"
+                  className="flex w-fit items-center gap-2.5"
                   to={ROUTES.home}
                 >
-                  <LogoMark size="sm" />
+                  <LogoMark compact size="sm" />
+                  <div className="min-w-0">
+                    <p className="truncate font-headline text-[0.96rem] font-extrabold leading-none tracking-tight text-ink sm:text-[1rem]">
+                      Docqee
+                    </p>
+                    <p className="mt-[0.2rem] truncate whitespace-nowrap text-[0.58rem] font-extrabold uppercase leading-none tracking-[0.16em] text-primary sm:text-[0.62rem] sm:tracking-[0.18em]">
+                      {adminContent.shell.title}
+                    </p>
+                  </div>
                 </Link>
-                <p className="min-w-0 text-[0.64rem] font-extrabold uppercase tracking-[0.2em] text-primary sm:text-[0.7rem] sm:tracking-[0.24em]">
-                  {adminContent.shell.title}
-                </p>
               </div>
-              <div className="inline-flex max-w-full items-center gap-2.5 self-start sm:self-center">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-[0.72rem] font-extrabold uppercase tracking-[0.12em] text-white sm:h-9 sm:w-9 sm:text-xs">
+              <div className="inline-flex max-w-full items-center gap-2 self-start sm:self-center">
+                <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-full bg-primary text-[0.68rem] font-extrabold uppercase tracking-[0.12em] text-white sm:h-8 sm:w-8 sm:text-[0.72rem]">
                   {adminInitials}
                 </span>
-                <p className="truncate text-xs font-semibold text-ink sm:text-sm">
+                <p className="truncate text-[0.78rem] font-semibold text-ink sm:text-[0.82rem]">
                   {adminFullName}
                 </p>
               </div>
@@ -103,8 +100,10 @@ export function AdminShell({ children }: AdminShellProps) {
             >
               <div
                 className={classNames(
-                  'flex h-full flex-col rounded-[2rem] bg-surface-card shadow-ambient transition-[padding] duration-300 lg:h-full',
-                  isSidebarCollapsed ? 'p-4 lg:p-3.5' : 'p-5 sm:p-6',
+                  'flex h-full flex-col overflow-hidden rounded-[2rem] bg-[#ffffff] shadow-none transition-[padding,background-color,box-shadow] duration-300 lg:h-full',
+                  isSidebarCollapsed
+                    ? 'p-4 lg:p-3.5'
+                    : 'p-5 sm:p-6',
                 )}
               >
                 <div

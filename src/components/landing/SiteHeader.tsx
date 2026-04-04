@@ -57,7 +57,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
   return (
     <header className="sticky top-0 z-50">
       <div className="mx-auto max-w-layout px-4 pt-2 sm:px-6 sm:pt-3 lg:px-8">
-        <div className="rounded-full bg-white/82 px-4 py-3 shadow-ambient backdrop-blur-xl sm:px-6">
+        <div className="rounded-full bg-[#FFFFFF] px-4 py-3 shadow-ambient backdrop-blur-xl sm:px-6">
           <div className="flex items-center justify-between gap-4">
             <a href="#top">
               <LogoMark />
@@ -100,7 +100,7 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
         </div>
         {isMenuOpen ? (
           <div
-            className="mt-3 rounded-[1.75rem] bg-white/74 p-5 shadow-float backdrop-blur-2xl md:hidden"
+            className="mt-3 rounded-[1.75rem] bg-[#FFFFFF] p-5 shadow-float backdrop-blur-2xl md:hidden"
             id="mobile-navigation"
           >
             <nav className="flex flex-col gap-3" aria-label="Navegación móvil">

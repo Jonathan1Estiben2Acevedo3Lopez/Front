@@ -1,9 +1,9 @@
 import { Mail, RotateCcw, Send, Trash2 } from 'lucide-react';
 
+import { AdminPanelCard } from '@/components/admin/AdminPanelCard';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { AdminStatusBadge } from '@/components/admin/AdminStatusBadge';
 import { Seo } from '@/components/ui/Seo';
-import { SurfaceCard } from '@/components/ui/SurfaceCard';
 import { adminContent } from '@/content/adminContent';
 import type { PendingCredential } from '@/content/types';
 import { classNames } from '@/lib/classNames';
@@ -46,9 +46,10 @@ export function AdminCredentialsPage() {
       };
     })
     .filter((row): row is CredentialRow => row !== null);
+  const shouldEnableTableScroll = credentialRows.length > 2;
 
   return (
-    <div className="space-y-6 pb-8">
+    <div className="flex h-full min-h-0 flex-col gap-6 overflow-hidden">
       <Seo
         description={adminContent.credentialsPage.meta.description}
         noIndex
@@ -59,7 +60,7 @@ export function AdminCredentialsPage() {
         eyebrow={adminContent.credentialsPage.eyebrow}
         title={adminContent.credentialsPage.title}
       />
-      <SurfaceCard className="overflow-hidden" paddingClassName="p-0">
+      <AdminPanelCard className="flex-1" panelClassName="bg-white">
         <div className="border-b border-slate-200/80 px-6 py-6 sm:px-7">
           <h2 className="font-headline text-2xl font-extrabold tracking-tight text-ink">
             Credenciales pendientes
@@ -69,85 +70,95 @@ export function AdminCredentialsPage() {
           </p>
         </div>
         {credentialRows.length > 0 ? (
-          <div className="overflow-x-auto">
-            <table className="min-w-full">
-              <thead className="bg-surface text-left">
-                <tr className="text-xs font-bold uppercase tracking-[0.22em] text-ink-muted">
-                  <th className="px-6 py-4 sm:px-7">Universidad</th>
-                  <th className="px-6 py-4">Administrador</th>
-                  <th className="px-6 py-4">Correo electronico</th>
-                  <th className="px-6 py-4">Estado</th>
-                  <th className="px-6 py-4 text-right sm:px-7">Acciones</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200/80">
-                {credentialRows.map((credential) => {
-                  const isGenerated = credential.deliveryStatus === 'generated';
+          <div
+            className={classNames(
+              'admin-scrollbar min-h-0 overflow-x-auto',
+              shouldEnableTableScroll && 'h-[15.25rem] overflow-y-auto sm:h-[16rem]',
+            )}
+          >
+            <div className={classNames(shouldEnableTableScroll && 'pb-5 sm:pb-6')}>
+              <table className="min-w-full">
+                <thead className="sticky top-0 z-10 bg-surface text-left">
+                  <tr className="text-xs font-bold uppercase tracking-[0.22em] text-ink-muted">
+                    <th className="px-6 py-4 sm:px-7">Universidad</th>
+                    <th className="px-6 py-4">Administrador</th>
+                    <th className="px-6 py-4">Correo electronico</th>
+                    <th className="px-6 py-4">Estado</th>
+                    <th className="px-6 py-4 text-right sm:px-7">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200/80">
+                  {credentialRows.map((credential) => {
+                    const isGenerated = credential.deliveryStatus === 'generated';
 
-                  return (
-                    <tr key={credential.id} className="align-top">
-                      <td className="px-6 py-5 sm:px-7">
-                        <div className="space-y-1">
-                          <p className="text-sm font-semibold text-ink">{credential.universityName}</p>
-                          <p className="text-sm text-ink-muted">
-                            Ultimo movimiento: {formatLastSentAt(credential.lastSentAt)}
-                          </p>
-                        </div>
-                      </td>
-                      <td className="px-6 py-5 text-sm font-medium text-ink">
-                        {credential.administratorName}
-                      </td>
-                      <td className="px-6 py-5">
-                        <div className="inline-flex items-center gap-2 text-sm text-ink-muted">
-                          <Mail aria-hidden="true" className="h-4 w-4" />
-                          <span>{credential.administratorEmail}</span>
-                        </div>
-                      </td>
-                      <td className="px-6 py-5">
-                        <AdminStatusBadge entity="credential" status={credential.deliveryStatus} />
-                      </td>
-                      <td className="px-6 py-5 sm:px-7">
-                        <div className="flex flex-wrap justify-end gap-2">
-                          <button
-                            className={classNames(
-                              'inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10',
-                              isGenerated
-                                ? 'bg-primary/10 text-primary hover:bg-primary/15'
-                                : 'bg-sky-50 text-sky-700 hover:bg-sky-100',
-                            )}
-                            type="button"
-                            onClick={() =>
-                              isGenerated
-                                ? sendCredential(credential.id)
-                                : resendCredential(credential.id)
-                            }
-                          >
-                            {isGenerated ? (
-                              <Send aria-hidden="true" className="h-4 w-4" />
-                            ) : (
-                              <RotateCcw aria-hidden="true" className="h-4 w-4" />
-                            )}
-                            <span>
-                              {isGenerated
-                                ? adminContent.credentialsPage.actionLabels.send
-                                : adminContent.credentialsPage.actionLabels.resend}
-                            </span>
-                          </button>
-                          <button
-                            className="inline-flex items-center gap-2 rounded-full bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 transition duration-200 hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-200/70"
-                            type="button"
-                            onClick={() => deleteCredential(credential.id)}
-                          >
-                            <Trash2 aria-hidden="true" className="h-4 w-4" />
-                            <span>{adminContent.credentialsPage.actionLabels.delete}</span>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                    return (
+                      <tr key={credential.id} className="align-top">
+                        <td className="px-6 py-5 sm:px-7">
+                          <div className="space-y-1">
+                            <p className="text-sm font-semibold text-ink">
+                              {credential.universityName}
+                            </p>
+                            <p className="text-sm text-ink-muted">
+                              Ultimo movimiento: {formatLastSentAt(credential.lastSentAt)}
+                            </p>
+                          </div>
+                        </td>
+                        <td className="px-6 py-5 text-sm font-medium text-ink">
+                          {credential.administratorName}
+                        </td>
+                        <td className="px-6 py-5">
+                          <div className="inline-flex items-center gap-2 text-sm text-ink-muted">
+                            <Mail aria-hidden="true" className="h-4 w-4" />
+                            <span>{credential.administratorEmail}</span>
+                          </div>
+                        </td>
+                        <td className="px-6 py-5">
+                          <AdminStatusBadge entity="credential" status={credential.deliveryStatus} />
+                        </td>
+                        <td className="px-6 py-5 sm:px-7">
+                          <div className="flex flex-wrap justify-end gap-2">
+                            <button
+                              className={classNames(
+                                'inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10',
+                                isGenerated
+                                  ? 'bg-primary/10 text-primary hover:bg-primary/15'
+                                  : 'bg-sky-50 text-sky-700 hover:bg-sky-100',
+                              )}
+                              type="button"
+                              onClick={() =>
+                                isGenerated
+                                  ? sendCredential(credential.id)
+                                  : resendCredential(credential.id)
+                              }
+                            >
+                              {isGenerated ? (
+                                <Send aria-hidden="true" className="h-4 w-4" />
+                              ) : (
+                                <RotateCcw aria-hidden="true" className="h-4 w-4" />
+                              )}
+                              <span>
+                                {isGenerated
+                                  ? adminContent.credentialsPage.actionLabels.send
+                                  : adminContent.credentialsPage.actionLabels.resend}
+                              </span>
+                            </button>
+                            <button
+                              className="inline-flex items-center gap-2 rounded-full bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 transition duration-200 hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-200/70"
+                              type="button"
+                              onClick={() => deleteCredential(credential.id)}
+                            >
+                              <Trash2 aria-hidden="true" className="h-4 w-4" />
+                              <span>{adminContent.credentialsPage.actionLabels.delete}</span>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {shouldEnableTableScroll ? <div aria-hidden="true" className="h-2 sm:h-2.5" /> : null}
+            </div>
           </div>
         ) : (
           <div className="px-6 py-10 text-center sm:px-7">
@@ -156,7 +167,7 @@ export function AdminCredentialsPage() {
             </p>
           </div>
         )}
-      </SurfaceCard>
+      </AdminPanelCard>
     </div>
   );
 }

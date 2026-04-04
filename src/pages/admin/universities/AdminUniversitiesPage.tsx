@@ -2,6 +2,7 @@ import { Building2, Plus, Power, PowerOff, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 
+import { AdminPanelCard } from '@/components/admin/AdminPanelCard';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { AdminStatusBadge } from '@/components/admin/AdminStatusBadge';
 import { Seo } from '@/components/ui/Seo';
@@ -106,7 +107,7 @@ export function AdminUniversitiesPage() {
           <span>{adminContent.universitiesPage.actionLabels.register}</span>
         </Link>
       </div>
-      <SurfaceCard className="min-h-0 flex-1 overflow-hidden" paddingClassName="p-0">
+      <AdminPanelCard className="flex-1" panelClassName="bg-[#f4f8ff]">
         <div className="flex flex-col gap-3 border-b border-slate-200/80 px-4 py-4 sm:px-5 sm:py-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(22rem,25rem)] lg:items-center lg:gap-5">
           <div className="space-y-1">
             <h2 className="font-headline text-[1.35rem] font-extrabold tracking-tight text-ink sm:text-[1.5rem]">
@@ -135,13 +136,13 @@ export function AdminUniversitiesPage() {
         {filteredUniversities.length > 0 ? (
           <div
             className={classNames(
-              'min-h-0 overflow-x-auto',
+              'admin-scrollbar min-h-0 overflow-x-auto',
               shouldEnableTableScroll && 'h-[15.75rem] overflow-y-auto sm:h-[16.5rem]',
             )}
           >
-            <div className={classNames(shouldEnableTableScroll && 'pb-5 sm:pb-6')}>
+            <div>
               <table className="min-w-full">
-                <thead className="sticky top-0 z-10 bg-surface text-left">
+                <thead className="sticky top-0 z-10 bg-slate-100 text-left">
                   <tr className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-ink-muted">
                     <th className="px-4 py-3 sm:px-5">Universidad</th>
                     <th className="px-4 py-3">Localidad</th>
@@ -151,12 +152,18 @@ export function AdminUniversitiesPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200/80">
-                  {filteredUniversities.map((university) => {
+                  {filteredUniversities.map((university, index) => {
                     const isPending = university.status === 'pending';
+                    const isLast = index === filteredUniversities.length - 1;
 
                     return (
                       <tr key={university.id} className="align-top">
-                        <td className="px-4 py-3.5 sm:px-5">
+                        <td
+                          className={classNames(
+                            'px-4 pt-3.5 sm:px-5',
+                            isLast ? 'pb-4' : 'pb-3.5',
+                          )}
+                        >
                           <div className="space-y-1">
                             <p className="text-sm font-semibold text-ink">{university.name}</p>
                             <p className="text-xs text-ink-muted sm:text-[0.82rem]">
@@ -164,7 +171,12 @@ export function AdminUniversitiesPage() {
                             </p>
                           </div>
                         </td>
-                        <td className="px-4 py-3.5">
+                        <td
+                          className={classNames(
+                            'px-4 pt-3.5',
+                            isLast ? 'pb-4' : 'pb-3.5',
+                          )}
+                        >
                           <div className="space-y-1">
                             <p className="text-sm font-semibold text-ink">{university.mainCity}</p>
                             <p className="text-xs text-ink-muted sm:text-[0.82rem]">
@@ -172,7 +184,12 @@ export function AdminUniversitiesPage() {
                             </p>
                           </div>
                         </td>
-                        <td className="px-4 py-3.5">
+                        <td
+                          className={classNames(
+                            'px-4 pt-3.5',
+                            isLast ? 'pb-4' : 'pb-3.5',
+                          )}
+                        >
                           <div className="space-y-1">
                             <p className="text-sm font-semibold text-ink">
                               {buildAdministratorLabel(university)}
@@ -180,10 +197,20 @@ export function AdminUniversitiesPage() {
                             <p className="text-xs text-ink-muted sm:text-[0.82rem]">{university.adminEmail}</p>
                           </div>
                         </td>
-                        <td className="px-4 py-3.5">
+                        <td
+                          className={classNames(
+                            'px-4 pt-3.5',
+                            isLast ? 'pb-4' : 'pb-3.5',
+                          )}
+                        >
                           <AdminStatusBadge entity="university" status={university.status} />
                         </td>
-                        <td className="px-4 py-3.5 text-right sm:px-5">
+                        <td
+                          className={classNames(
+                            'px-4 pt-3.5 text-right sm:px-5',
+                            isLast ? 'pb-4' : 'pb-3.5',
+                          )}
+                        >
                           {isPending ? (
                             <span className="inline-flex rounded-full bg-amber-50 px-2.5 py-1.5 text-[0.72rem] font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">
                               {adminContent.universitiesPage.pendingActionLabel}
@@ -226,7 +253,7 @@ export function AdminUniversitiesPage() {
             </p>
           </div>
         )}
-      </SurfaceCard>
+      </AdminPanelCard>
     </div>
   );
 }

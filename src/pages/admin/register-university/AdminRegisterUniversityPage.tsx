@@ -3,9 +3,9 @@ import type { FormEvent, Ref } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
+import { AdminPanelCard } from '@/components/admin/AdminPanelCard';
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader';
 import { Seo } from '@/components/ui/Seo';
-import { SurfaceCard } from '@/components/ui/SurfaceCard';
 import { ROUTES } from '@/constants/routes';
 import { adminContent } from '@/content/adminContent';
 import type {
@@ -423,7 +423,7 @@ export function AdminRegisterUniversityPage({
       : undefined;
 
   return (
-    <div className="space-y-6 pb-8">
+    <div className="flex h-full min-h-0 flex-col gap-6 overflow-hidden">
       <Seo
         description={adminContent.registerPage.meta.description}
         noIndex
@@ -442,8 +442,8 @@ export function AdminRegisterUniversityPage({
         description={adminContent.registerPage.description}
         title={adminContent.registerPage.title}
       />
-      <SurfaceCard className="overflow-hidden" paddingClassName="p-0">
-        <div className="border-b border-slate-200/80 bg-surface px-6 py-5 sm:px-7">
+      <AdminPanelCard className="flex flex-1 flex-col" panelClassName="bg-slate-50">
+        <div className="border-b border-slate-200/80 bg-[#e9eef5] px-6 py-5 sm:px-7">
           <div className="flex items-start gap-4">
             <span className="inline-flex h-12 w-12 items-center justify-center rounded-[1.5rem] bg-primary/12 text-primary">
               <Building2 aria-hidden="true" className="h-5 w-5" />
@@ -455,259 +455,263 @@ export function AdminRegisterUniversityPage({
             </div>
           </div>
         </div>
-        <form className="space-y-8 px-6 py-6 sm:px-7" noValidate onSubmit={handleSubmit}>
-          <section className="space-y-5">
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-primary">
-                {adminContent.registerPage.institutionSectionTitle}
-              </h3>
-            </div>
-            <div className="grid gap-5 lg:grid-cols-2">
-              <div className="space-y-1.5">
-                <label
-                  className="block text-sm font-semibold text-ink"
-                  htmlFor="register-university-name"
-                >
-                  {adminContent.registerPage.fields.name.label}
-                </label>
-                <div className="relative">
-                  <Building2
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-ghost"
-                  />
-                  <input
-                    ref={nameRef}
-                    aria-describedby={errors.name ? 'register-university-name-error' : undefined}
-                    aria-invalid={Boolean(errors.name)}
-                    className={classNames(
-                      'w-full rounded-2xl border bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-ghost/80 transition duration-300 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10',
-                      errors.name
-                        ? 'border-rose-300 focus-visible:border-rose-400 focus-visible:ring-rose-200/70'
-                        : 'border-slate-200 focus-visible:border-primary',
-                    )}
-                    id="register-university-name"
-                    name="name"
-                    placeholder={adminContent.registerPage.fields.name.placeholder}
-                    type="text"
-                    value={values.name}
-                    onBlur={() => handleFieldBlur('name')}
-                    onChange={(event) => updateFieldValue('name', event.target.value)}
-                  />
+        <form className="flex min-h-0 flex-1 flex-col overflow-hidden" noValidate onSubmit={handleSubmit}>
+          <div className="admin-scrollbar min-h-0 flex-1 overflow-y-auto px-6 py-6 sm:px-7">
+            <div className="space-y-8 pb-6">
+              <section className="space-y-5">
+                <div>
+                  <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-primary">
+                    {adminContent.registerPage.institutionSectionTitle}
+                  </h3>
                 </div>
-                {errors.name ? (
-                  <p className="text-sm text-rose-600" id="register-university-name-error">
-                    {errors.name}
-                  </p>
-                ) : null}
-              </div>
-              <SelectField
-                disabled={citiesState.status !== 'ready' || citiesState.options.length === 0}
-                error={errors.cityId}
-                helpText={cityHelpText}
-                icon={MapPin}
-                id="register-university-city"
-                label={adminContent.registerPage.fields.city.label}
-                name="cityId"
-                options={citiesState.options}
-                placeholder={cityPlaceholder}
-                selectRef={cityRef}
-                value={values.cityId}
-                onBlur={() => handleFieldBlur('cityId')}
-                onChange={(value) => updateFieldValue('cityId', value)}
-              />
-              <SelectField
-                disabled={
-                  !values.cityId ||
-                  localitiesState.status !== 'ready' ||
-                  localitiesState.options.length === 0
-                }
-                error={errors.mainLocalityId}
-                helpText={localityHelpText}
-                icon={MapPin}
-                id="register-university-locality"
-                label={adminContent.registerPage.fields.mainLocality.label}
-                name="mainLocalityId"
-                options={localitiesState.options}
-                placeholder={localityPlaceholder}
-                selectRef={mainLocalityRef}
-                value={values.mainLocalityId}
-                onBlur={() => handleFieldBlur('mainLocalityId')}
-                onChange={(value) => updateFieldValue('mainLocalityId', value)}
-              />
-            </div>
-          </section>
-          <section className="space-y-5 border-t border-slate-200/80 pt-7">
-            <div>
-              <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-primary">
-                {adminContent.registerPage.administratorSectionTitle}
-              </h3>
-            </div>
-            <div className="grid gap-5 lg:grid-cols-2">
-              <div className="space-y-1.5">
-                <label
-                  className="block text-sm font-semibold text-ink"
-                  htmlFor="register-university-admin-first-name"
-                >
-                  {adminContent.registerPage.fields.adminFirstName.label}
-                </label>
-                <div className="relative">
-                  <UserRound
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-ghost"
+                <div className="grid gap-5 lg:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <label
+                      className="block text-sm font-semibold text-ink"
+                      htmlFor="register-university-name"
+                    >
+                      {adminContent.registerPage.fields.name.label}
+                    </label>
+                    <div className="relative">
+                      <Building2
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-ghost"
+                      />
+                      <input
+                        ref={nameRef}
+                        aria-describedby={errors.name ? 'register-university-name-error' : undefined}
+                        aria-invalid={Boolean(errors.name)}
+                        className={classNames(
+                          'w-full rounded-2xl border bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-ghost/80 transition duration-300 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10',
+                          errors.name
+                            ? 'border-rose-300 focus-visible:border-rose-400 focus-visible:ring-rose-200/70'
+                            : 'border-slate-200 focus-visible:border-primary',
+                        )}
+                        id="register-university-name"
+                        name="name"
+                        placeholder={adminContent.registerPage.fields.name.placeholder}
+                        type="text"
+                        value={values.name}
+                        onBlur={() => handleFieldBlur('name')}
+                        onChange={(event) => updateFieldValue('name', event.target.value)}
+                      />
+                    </div>
+                    {errors.name ? (
+                      <p className="text-sm text-rose-600" id="register-university-name-error">
+                        {errors.name}
+                      </p>
+                    ) : null}
+                  </div>
+                  <SelectField
+                    disabled={citiesState.status !== 'ready' || citiesState.options.length === 0}
+                    error={errors.cityId}
+                    helpText={cityHelpText}
+                    icon={MapPin}
+                    id="register-university-city"
+                    label={adminContent.registerPage.fields.city.label}
+                    name="cityId"
+                    options={citiesState.options}
+                    placeholder={cityPlaceholder}
+                    selectRef={cityRef}
+                    value={values.cityId}
+                    onBlur={() => handleFieldBlur('cityId')}
+                    onChange={(value) => updateFieldValue('cityId', value)}
                   />
-                  <input
-                    ref={adminFirstNameRef}
-                    aria-describedby={
-                      errors.adminFirstName ? 'register-university-admin-first-name-error' : undefined
+                  <SelectField
+                    disabled={
+                      !values.cityId ||
+                      localitiesState.status !== 'ready' ||
+                      localitiesState.options.length === 0
                     }
-                    aria-invalid={Boolean(errors.adminFirstName)}
-                    className={classNames(
-                      'w-full rounded-2xl border bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-ghost/80 transition duration-300 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10',
-                      errors.adminFirstName
-                        ? 'border-rose-300 focus-visible:border-rose-400 focus-visible:ring-rose-200/70'
-                        : 'border-slate-200 focus-visible:border-primary',
-                    )}
-                    id="register-university-admin-first-name"
-                    name="adminFirstName"
-                    placeholder={adminContent.registerPage.fields.adminFirstName.placeholder}
-                    type="text"
-                    value={values.adminFirstName}
-                    onBlur={() => handleFieldBlur('adminFirstName')}
-                    onChange={(event) => updateFieldValue('adminFirstName', event.target.value)}
+                    error={errors.mainLocalityId}
+                    helpText={localityHelpText}
+                    icon={MapPin}
+                    id="register-university-locality"
+                    label={adminContent.registerPage.fields.mainLocality.label}
+                    name="mainLocalityId"
+                    options={localitiesState.options}
+                    placeholder={localityPlaceholder}
+                    selectRef={mainLocalityRef}
+                    value={values.mainLocalityId}
+                    onBlur={() => handleFieldBlur('mainLocalityId')}
+                    onChange={(value) => updateFieldValue('mainLocalityId', value)}
                   />
                 </div>
-                {errors.adminFirstName ? (
-                  <p
-                    className="text-sm text-rose-600"
-                    id="register-university-admin-first-name-error"
-                  >
-                    {errors.adminFirstName}
-                  </p>
-                ) : null}
-              </div>
-              <div className="space-y-1.5">
-                <label
-                  className="block text-sm font-semibold text-ink"
-                  htmlFor="register-university-admin-last-name"
+              </section>
+              <section className="space-y-5 border-t border-slate-200/80 pt-7">
+                <div>
+                  <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-primary">
+                    {adminContent.registerPage.administratorSectionTitle}
+                  </h3>
+                </div>
+                <div className="grid gap-5 lg:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <label
+                      className="block text-sm font-semibold text-ink"
+                      htmlFor="register-university-admin-first-name"
+                    >
+                      {adminContent.registerPage.fields.adminFirstName.label}
+                    </label>
+                    <div className="relative">
+                      <UserRound
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-ghost"
+                      />
+                      <input
+                        ref={adminFirstNameRef}
+                        aria-describedby={
+                          errors.adminFirstName ? 'register-university-admin-first-name-error' : undefined
+                        }
+                        aria-invalid={Boolean(errors.adminFirstName)}
+                        className={classNames(
+                          'w-full rounded-2xl border bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-ghost/80 transition duration-300 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10',
+                          errors.adminFirstName
+                            ? 'border-rose-300 focus-visible:border-rose-400 focus-visible:ring-rose-200/70'
+                            : 'border-slate-200 focus-visible:border-primary',
+                        )}
+                        id="register-university-admin-first-name"
+                        name="adminFirstName"
+                        placeholder={adminContent.registerPage.fields.adminFirstName.placeholder}
+                        type="text"
+                        value={values.adminFirstName}
+                        onBlur={() => handleFieldBlur('adminFirstName')}
+                        onChange={(event) => updateFieldValue('adminFirstName', event.target.value)}
+                      />
+                    </div>
+                    {errors.adminFirstName ? (
+                      <p
+                        className="text-sm text-rose-600"
+                        id="register-university-admin-first-name-error"
+                      >
+                        {errors.adminFirstName}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div className="space-y-1.5">
+                    <label
+                      className="block text-sm font-semibold text-ink"
+                      htmlFor="register-university-admin-last-name"
+                    >
+                      {adminContent.registerPage.fields.adminLastName.label}
+                    </label>
+                    <div className="relative">
+                      <UserRound
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-ghost"
+                      />
+                      <input
+                        ref={adminLastNameRef}
+                        aria-describedby={
+                          errors.adminLastName ? 'register-university-admin-last-name-error' : undefined
+                        }
+                        aria-invalid={Boolean(errors.adminLastName)}
+                        className={classNames(
+                          'w-full rounded-2xl border bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-ghost/80 transition duration-300 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10',
+                          errors.adminLastName
+                            ? 'border-rose-300 focus-visible:border-rose-400 focus-visible:ring-rose-200/70'
+                            : 'border-slate-200 focus-visible:border-primary',
+                        )}
+                        id="register-university-admin-last-name"
+                        name="adminLastName"
+                        placeholder={adminContent.registerPage.fields.adminLastName.placeholder}
+                        type="text"
+                        value={values.adminLastName}
+                        onBlur={() => handleFieldBlur('adminLastName')}
+                        onChange={(event) => updateFieldValue('adminLastName', event.target.value)}
+                      />
+                    </div>
+                    {errors.adminLastName ? (
+                      <p
+                        className="text-sm text-rose-600"
+                        id="register-university-admin-last-name-error"
+                      >
+                        {errors.adminLastName}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div className="space-y-1.5">
+                    <label
+                      className="block text-sm font-semibold text-ink"
+                      htmlFor="register-university-admin-email"
+                    >
+                      {adminContent.registerPage.fields.adminEmail.label}
+                    </label>
+                    <div className="relative">
+                      <Mail
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-ghost"
+                      />
+                      <input
+                        ref={adminEmailRef}
+                        aria-describedby={
+                          errors.adminEmail ? 'register-university-admin-email-error' : undefined
+                        }
+                        aria-invalid={Boolean(errors.adminEmail)}
+                        className={classNames(
+                          'w-full rounded-2xl border bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-ghost/80 transition duration-300 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10',
+                          errors.adminEmail
+                            ? 'border-rose-300 focus-visible:border-rose-400 focus-visible:ring-rose-200/70'
+                            : 'border-slate-200 focus-visible:border-primary',
+                        )}
+                        id="register-university-admin-email"
+                        name="adminEmail"
+                        placeholder={adminContent.registerPage.fields.adminEmail.placeholder}
+                        type="email"
+                        value={values.adminEmail}
+                        onBlur={() => handleFieldBlur('adminEmail')}
+                        onChange={(event) => updateFieldValue('adminEmail', event.target.value)}
+                      />
+                    </div>
+                    {errors.adminEmail ? (
+                      <p
+                        className="text-sm text-rose-600"
+                        id="register-university-admin-email-error"
+                      >
+                        {errors.adminEmail}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div className="space-y-1.5">
+                    <label
+                      className="block text-sm font-semibold text-ink"
+                      htmlFor="register-university-admin-phone"
+                    >
+                      {adminContent.registerPage.fields.adminPhone.label}
+                    </label>
+                    <div className="relative">
+                      <Phone
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-ghost"
+                      />
+                      <input
+                        ref={adminPhoneRef}
+                        aria-invalid={Boolean(errors.adminPhone)}
+                        className="w-full rounded-2xl border border-slate-200 bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-ghost/80 transition duration-300 focus-visible:border-primary focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10"
+                        id="register-university-admin-phone"
+                        name="adminPhone"
+                        placeholder={adminContent.registerPage.fields.adminPhone.placeholder}
+                        type="tel"
+                        value={values.adminPhone}
+                        onBlur={() => handleFieldBlur('adminPhone')}
+                        onChange={(event) => updateFieldValue('adminPhone', event.target.value)}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div className="flex justify-center border-t border-slate-200/80 pt-6">
+                <button
+                  className="inline-flex items-center justify-center rounded-2xl bg-brand-gradient px-5 py-3 text-sm font-semibold text-white shadow-ambient transition duration-300 hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-70"
+                  disabled={isSubmitting}
+                  type="submit"
                 >
-                  {adminContent.registerPage.fields.adminLastName.label}
-                </label>
-                <div className="relative">
-                  <UserRound
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-ghost"
-                  />
-                  <input
-                    ref={adminLastNameRef}
-                    aria-describedby={
-                      errors.adminLastName ? 'register-university-admin-last-name-error' : undefined
-                    }
-                    aria-invalid={Boolean(errors.adminLastName)}
-                    className={classNames(
-                      'w-full rounded-2xl border bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-ghost/80 transition duration-300 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10',
-                      errors.adminLastName
-                        ? 'border-rose-300 focus-visible:border-rose-400 focus-visible:ring-rose-200/70'
-                        : 'border-slate-200 focus-visible:border-primary',
-                    )}
-                    id="register-university-admin-last-name"
-                    name="adminLastName"
-                    placeholder={adminContent.registerPage.fields.adminLastName.placeholder}
-                    type="text"
-                    value={values.adminLastName}
-                    onBlur={() => handleFieldBlur('adminLastName')}
-                    onChange={(event) => updateFieldValue('adminLastName', event.target.value)}
-                  />
-                </div>
-                {errors.adminLastName ? (
-                  <p
-                    className="text-sm text-rose-600"
-                    id="register-university-admin-last-name-error"
-                  >
-                    {errors.adminLastName}
-                  </p>
-                ) : null}
-              </div>
-              <div className="space-y-1.5">
-                <label
-                  className="block text-sm font-semibold text-ink"
-                  htmlFor="register-university-admin-email"
-                >
-                  {adminContent.registerPage.fields.adminEmail.label}
-                </label>
-                <div className="relative">
-                  <Mail
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-ghost"
-                  />
-                  <input
-                    ref={adminEmailRef}
-                    aria-describedby={
-                      errors.adminEmail ? 'register-university-admin-email-error' : undefined
-                    }
-                    aria-invalid={Boolean(errors.adminEmail)}
-                    className={classNames(
-                      'w-full rounded-2xl border bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-ghost/80 transition duration-300 focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10',
-                      errors.adminEmail
-                        ? 'border-rose-300 focus-visible:border-rose-400 focus-visible:ring-rose-200/70'
-                        : 'border-slate-200 focus-visible:border-primary',
-                    )}
-                    id="register-university-admin-email"
-                    name="adminEmail"
-                    placeholder={adminContent.registerPage.fields.adminEmail.placeholder}
-                    type="email"
-                    value={values.adminEmail}
-                    onBlur={() => handleFieldBlur('adminEmail')}
-                    onChange={(event) => updateFieldValue('adminEmail', event.target.value)}
-                  />
-                </div>
-                {errors.adminEmail ? (
-                  <p
-                    className="text-sm text-rose-600"
-                    id="register-university-admin-email-error"
-                  >
-                    {errors.adminEmail}
-                  </p>
-                ) : null}
-              </div>
-              <div className="space-y-1.5">
-                <label
-                  className="block text-sm font-semibold text-ink"
-                  htmlFor="register-university-admin-phone"
-                >
-                  {adminContent.registerPage.fields.adminPhone.label}
-                </label>
-                <div className="relative">
-                  <Phone
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-4 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-ghost"
-                  />
-                  <input
-                    ref={adminPhoneRef}
-                    aria-invalid={Boolean(errors.adminPhone)}
-                    className="w-full rounded-2xl border border-slate-200 bg-surface py-3 pl-11 pr-4 text-sm text-ink placeholder:text-ghost/80 transition duration-300 focus-visible:border-primary focus-visible:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10"
-                    id="register-university-admin-phone"
-                    name="adminPhone"
-                    placeholder={adminContent.registerPage.fields.adminPhone.placeholder}
-                    type="tel"
-                    value={values.adminPhone}
-                    onBlur={() => handleFieldBlur('adminPhone')}
-                    onChange={(event) => updateFieldValue('adminPhone', event.target.value)}
-                  />
-                </div>
+                  {isSubmitting ? 'Registrando...' : adminContent.registerPage.submitLabel}
+                </button>
               </div>
             </div>
-          </section>
-          <div className="flex flex-col gap-3 border-t border-slate-200/80 pt-6 sm:flex-row sm:items-center sm:justify-end">
-            <button
-              className="inline-flex items-center justify-center rounded-2xl bg-brand-gradient px-5 py-3 text-sm font-semibold text-white shadow-ambient transition duration-300 hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-70"
-              disabled={isSubmitting}
-              type="submit"
-            >
-              {isSubmitting ? 'Registrando...' : adminContent.registerPage.submitLabel}
-            </button>
           </div>
         </form>
-      </SurfaceCard>
+      </AdminPanelCard>
     </div>
   );
 }

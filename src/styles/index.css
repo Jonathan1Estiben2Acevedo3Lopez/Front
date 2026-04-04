@@ -75,6 +75,33 @@
 }
 
 @layer components {
+  .admin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.7) rgba(226, 232, 240, 0.55);
+  }
+
+  .admin-scrollbar::-webkit-scrollbar {
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+
+  .admin-scrollbar::-webkit-scrollbar-track {
+    border-radius: 9999px;
+    background: rgba(226, 232, 240, 0.55);
+  }
+
+  .admin-scrollbar::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background: rgba(148, 163, 184, 0.72);
+    background-clip: padding-box;
+  }
+
+  .admin-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.82);
+    background-clip: padding-box;
+  }
+
   .skip-link {
     position: absolute;
     left: 1rem;

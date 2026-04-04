@@ -128,7 +128,7 @@ export const adminContent = {
         'Consulta el estado de las universidades registradas dentro del modulo admin de Docqee.',
       title: 'Docqee | Gestion de Universidades',
     },
-    pendingActionLabel: 'Pendiente de consolidacion',
+    pendingActionLabel: 'Pendiente',
     searchLabel: 'Buscar universidad',
     searchPlaceholder: 'Buscar por nombre de universidad...',
     subtitle:
