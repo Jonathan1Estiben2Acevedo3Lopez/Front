@@ -18,13 +18,17 @@ export const router = createBrowserRouter([
   {
     path: ROUTES.register,
     lazy: async () => {
-      const { RoutePlaceholderPage } = await import('@/pages/home/RoutePlaceholderPage');
-
-      function RegisterPlaceholder() {
-        return <RoutePlaceholderPage kind="register" />;
-      }
-
-      return { Component: RegisterPlaceholder };
+      const { RegisterPage } = await import('@/pages/auth/register/RegisterPage');
+      return { Component: RegisterPage };
+    },
+  },
+  {
+    path: ROUTES.verifyEmail,
+    lazy: async () => {
+      const { VerifyEmailPlaceholderPage } = await import(
+        '@/pages/auth/verify-email/VerifyEmailPlaceholderPage'
+      );
+      return { Component: VerifyEmailPlaceholderPage };
     },
   },
   {

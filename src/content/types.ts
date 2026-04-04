@@ -77,9 +77,140 @@ export type AuthMeta = {
   title: string;
 };
 
+export type PatientSex = 'FEMENINO' | 'MASCULINO' | 'OTRO';
+
+export type DocumentTypeOption = {
+  code: string;
+  id: string;
+  label: string;
+};
+
+export type CityOption = {
+  id: string;
+  label: string;
+};
+
+export type LocalityOption = {
+  cityId: string;
+  id: string;
+  label: string;
+};
+
+export type PatientRegisterCatalogDataSource = {
+  getCities: () => Promise<CityOption[]> | CityOption[];
+  getDocumentTypes: () => Promise<DocumentTypeOption[]> | DocumentTypeOption[];
+  getLocalitiesByCity: (cityId: string) => Promise<LocalityOption[]> | LocalityOption[];
+};
+
+export type AsyncCatalogStatus = 'idle' | 'loading' | 'ready' | 'error';
+
+export type AsyncCatalogState<T> = {
+  error: string | null;
+  options: T[];
+  status: AsyncCatalogStatus;
+};
+
 export type LoginFieldCopy = {
   label: string;
   placeholder: string;
+};
+
+export type RegisterFieldCopy = {
+  label: string;
+  placeholder: string;
+  requiredMessage: string;
+};
+
+export type RegisterEmailFieldCopy = RegisterFieldCopy & {
+  invalidMessage: string;
+};
+
+export type RegisterDateFieldCopy = RegisterFieldCopy & {
+  futureDateMessage: string;
+};
+
+export type RegisterSelectFieldCopy = {
+  emptyMessage: string;
+  errorMessage: string;
+  label: string;
+  loadingMessage: string;
+  placeholder: string;
+  requiredMessage: string;
+};
+
+export type RegisterPasswordRuleKey =
+  | 'minLength'
+  | 'uppercase'
+  | 'lowercase'
+  | 'number'
+  | 'special';
+
+export type RegisterPasswordRuleCopy = {
+  key: RegisterPasswordRuleKey;
+  label: string;
+};
+
+export type RegisterPasswordFieldCopy = RegisterFieldCopy & {
+  confirmLabel: string;
+  confirmMismatchMessage: string;
+  confirmPlaceholder: string;
+  confirmRequiredMessage: string;
+  hidePasswordLabel: string;
+  requirements: RegisterPasswordRuleCopy[];
+  requirementsMessage: string;
+  showPasswordLabel: string;
+};
+
+export type RegisterCheckboxCopy = {
+  label: string;
+  requiredMessage: string;
+};
+
+export type RegisterSectionCopy = {
+  description?: string;
+  title: string;
+};
+
+export type RegisterContent = {
+  accountSection: RegisterSectionCopy;
+  locationSection: RegisterSectionCopy;
+  loginCta: CtaTarget;
+  loginPrompt: string;
+  meta: AuthMeta;
+  password: RegisterPasswordFieldCopy;
+  patientFields: {
+    birthDate: RegisterDateFieldCopy;
+    city: RegisterSelectFieldCopy;
+    documentNumber: RegisterFieldCopy;
+    documentType: RegisterSelectFieldCopy;
+    email: RegisterEmailFieldCopy;
+    firstName: RegisterFieldCopy;
+    lastName: RegisterFieldCopy;
+    locality: RegisterSelectFieldCopy & {
+      placeholderWithoutCity: string;
+    };
+    phone: RegisterFieldCopy;
+    sex: {
+      label: string;
+      options: readonly PatientSex[];
+      requiredMessage: string;
+    };
+  };
+  personalSection: RegisterSectionCopy;
+  privacyConsent: RegisterCheckboxCopy;
+  submitLabel: string;
+  subtitle: string;
+  termsConsent: RegisterCheckboxCopy;
+  title: string;
+  tutorFields: {
+    documentNumber: RegisterFieldCopy;
+    documentType: RegisterSelectFieldCopy;
+    email: RegisterEmailFieldCopy;
+    firstName: RegisterFieldCopy;
+    lastName: RegisterFieldCopy;
+    phone: RegisterFieldCopy;
+  };
+  tutorSection: RegisterSectionCopy;
 };
 
 export type LoginContent = {
@@ -111,9 +242,16 @@ export type AuthPlaceholderContent = {
   title: string;
 };
 
+export type VerifyEmailPlaceholderContent = AuthPlaceholderContent & {
+  emailFallback: string;
+  emailPrefix: string;
+};
+
 export type AuthContent = {
   forgotPassword: AuthPlaceholderContent;
   login: LoginContent;
+  register: RegisterContent;
+  verifyEmail: VerifyEmailPlaceholderContent;
 };
 
 export type LoginFormValues = {
@@ -127,4 +265,66 @@ export type LoginFormState = {
   errors: LoginFormErrors;
   generalError: string | null;
   values: LoginFormValues;
+};
+
+export type RegisterFormValues = {
+  acceptPrivacyPolicy: boolean;
+  acceptTerms: boolean;
+  birthDate: string;
+  cityId: string;
+  confirmPassword: string;
+  documentNumber: string;
+  documentTypeId: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  localityId: string;
+  password: string;
+  phone: string;
+  sex: PatientSex | '';
+  tutorDocumentNumber: string;
+  tutorDocumentTypeId: string;
+  tutorEmail: string;
+  tutorFirstName: string;
+  tutorLastName: string;
+  tutorPhone: string;
+};
+
+export type RegisterFormField = keyof RegisterFormValues;
+
+export type RegisterFormErrors = Partial<Record<RegisterFormField, string>>;
+
+export type RegisterFormState = {
+  errors: RegisterFormErrors;
+  values: RegisterFormValues;
+};
+
+export type NormalizedPatientRegisterPayload = {
+  consents: {
+    acceptPrivacyPolicy: boolean;
+    acceptTerms: boolean;
+  };
+  patient: {
+    birthDate: string;
+    cityId: string;
+    documentNumber: string;
+    documentTypeId: string;
+    email: string;
+    firstName: string;
+    lastName: string;
+    localityId: string;
+    password: string;
+    phone: string;
+    sex: PatientSex;
+  };
+  tutor:
+    | {
+        documentNumber: string;
+        documentTypeId: string;
+        email: string;
+        firstName: string;
+        lastName: string;
+        phone: string;
+      }
+    | null;
 };

@@ -4,6 +4,7 @@ import type { RefObject } from 'react';
 import { classNames } from '@/lib/classNames';
 
 type PasswordFieldProps = {
+  autoComplete?: string;
   error?: string | undefined;
   hidePasswordLabel: string;
   id: string;
@@ -20,6 +21,7 @@ type PasswordFieldProps = {
 };
 
 export function PasswordField({
+  autoComplete = 'current-password',
   error,
   hidePasswordLabel,
   id,
@@ -55,7 +57,7 @@ export function PasswordField({
           ref={inputRef}
           aria-describedby={hasError ? errorId : undefined}
           aria-invalid={hasError}
-          autoComplete="current-password"
+          autoComplete={autoComplete}
           className={classNames(
             'w-full rounded-xl border-none bg-surface-high py-3 pl-11 pr-11 text-sm text-ink placeholder:text-ghost/70 transition-all duration-300',
             'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/12',
