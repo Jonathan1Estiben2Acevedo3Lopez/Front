@@ -223,26 +223,39 @@ export const authContent: AuthContent = {
     },
   },
   verifyEmail: {
-    description:
-      'La pantalla para ingresar el c\u00F3digo de verificaci\u00F3n quedar\u00E1 conectada en la siguiente fase sin rehacer este flujo.',
-    eyebrow: 'Verificaci\u00F3n preparada para crecer',
-    emailFallback: 'tu correo registrado',
-    emailPrefix: 'Dejamos listo el siguiente paso para enviar un c\u00F3digo a',
-    meta: {
-      description:
-        'Docqee prepara la verificaci\u00F3n por correo para la siguiente fase del registro.',
-      title: 'Docqee | Verificaci\u00F3n por correo',
-    },
-    primaryCta: {
+    backHomeCta: {
       kind: 'internal',
-      label: 'Volver al inicio',
+      label: 'Ir al inicio',
       to: ROUTES.home,
     },
-    secondaryCta: {
+    codeField: {
+      invalidMessage: 'Ingresa un c\u00F3digo v\u00E1lido de 6 d\u00EDgitos.',
+      label: 'C\u00F3digo de verificaci\u00F3n',
+      placeholder: '\u2022',
+      requiredMessage: 'Debes ingresar el c\u00F3digo de 6 d\u00EDgitos.',
+    },
+    cooldownMessage: 'Podr\u00E1s solicitar un nuevo c\u00F3digo en',
+    description:
+      'Ingresa el c\u00F3digo de seguridad de seis d\u00EDgitos que enviamos a tu correo para continuar con tu registro.',
+    emailFallback: 'tu correo registrado',
+    emailPrefix: 'Hemos enviado un c\u00F3digo de seguridad de seis d\u00EDgitos a',
+    emailRequiredMessage:
+      'No encontramos el correo a verificar. Vuelve al registro para solicitar un c\u00F3digo.',
+    loginCta: {
       kind: 'internal',
       label: 'Iniciar sesi\u00F3n',
       to: ROUTES.login,
     },
-    title: 'Verificaci\u00F3n por correo en preparaci\u00F3n',
+    meta: {
+      description:
+        'Verifica tu correo en Docqee para completar tu registro como paciente.',
+      title: 'Docqee | Verificaci\u00F3n de correo',
+    },
+    resendIdleLabel: 'Reenviar c\u00F3digo',
+    resendSubmittingLabel: 'Reenviando...',
+    resendSuccessMessage: 'Preparamos el reenv\u00EDo del c\u00F3digo a tu correo.',
+    submitLabel: 'Verificar',
+    submitSubmittingLabel: 'Verificando...',
+    title: 'Verificaci\u00F3n de correo',
   },
 };

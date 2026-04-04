@@ -1,23 +1,27 @@
 ﻿import type { ComponentProps } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { MemoryRouterProps } from 'react-router-dom';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { ROUTES } from '@/constants/routes';
 import { ForgotPasswordPage } from '@/pages/auth/forgot-password/ForgotPasswordPage';
 import { LoginPage } from '@/pages/auth/login/LoginPage';
 import { RegisterPage } from '@/pages/auth/register/RegisterPage';
-import { VerifyEmailPlaceholderPage } from '@/pages/auth/verify-email/VerifyEmailPlaceholderPage';
+import { VerifyEmailPage } from '@/pages/auth/verify-email/VerifyEmailPage';
 import { HomePage } from '@/pages/home/HomePage';
 import { NotFoundPage } from '@/pages/home/NotFoundPage';
+import { persistVerifyEmailCooldown } from '@/lib/verifyEmailService';
 
 function renderAuthApp({
   initialEntries = [ROUTES.login],
   registerPageProps,
+  verifyEmailPageProps,
 }: {
-  initialEntries?: string[];
+  initialEntries?: MemoryRouterProps['initialEntries'];
   registerPageProps?: ComponentProps<typeof RegisterPage>;
+  verifyEmailPageProps?: ComponentProps<typeof VerifyEmailPage>;
 } = {}) {
   return render(
     <MemoryRouter initialEntries={initialEntries}>
@@ -26,7 +30,7 @@ function renderAuthApp({
         <Route element={<LoginPage />} path={ROUTES.login} />
         <Route element={<RegisterPage {...registerPageProps} />} path={ROUTES.register} />
         <Route element={<ForgotPasswordPage />} path={ROUTES.forgotPassword} />
-        <Route element={<VerifyEmailPlaceholderPage />} path={ROUTES.verifyEmail} />
+        <Route element={<VerifyEmailPage {...verifyEmailPageProps} />} path={ROUTES.verifyEmail} />
         <Route element={<NotFoundPage />} path="*" />
       </Routes>
     </MemoryRouter>,
@@ -70,6 +74,10 @@ async function fillValidRegisterForm(
 }
 
 describe('Auth pages', () => {
+  beforeEach(() => {
+    window.sessionStorage.clear();
+  });
+
   it('renderiza los campos principales del login', () => {
     renderAuthApp();
 
@@ -210,7 +218,7 @@ describe('Auth pages', () => {
     expect(screen.getByText(/la contrase.a debe cumplir todos los requisitos/i)).toBeInTheDocument();
   });
 
-  it('envia un registro valido al placeholder de verificacion por correo', async () => {
+  it('envia un registro valido a la verificacion de correo con el email capturado', async () => {
     const user = userEvent.setup();
 
     renderAuthApp({
@@ -224,10 +232,77 @@ describe('Auth pages', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: /verificaci.n por correo en preparaci.n/i,
+        name: /verificaci.n de correo/i,
       }),
     ).toBeInTheDocument();
     expect(screen.getByText(/paciente@correo.com/i)).toBeInTheDocument();
+  });
+
+  it('renderiza la pantalla de verificacion con seis casillas para el codigo', () => {
+    renderAuthApp({
+      initialEntries: [{ pathname: ROUTES.verifyEmail, state: { email: 'paciente@correo.com' } }],
+    });
+
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: /verificaci.n de correo/i,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/paciente@correo.com/i)).toBeInTheDocument();
+    expect(screen.getAllByRole('textbox')).toHaveLength(6);
+    expect(screen.getByRole('button', { name: /^verificar$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /reenviar c.digo/i })).toBeInTheDocument();
+  });
+
+  it('valida que el codigo tenga exactamente 6 digitos antes de verificar', async () => {
+    const user = userEvent.setup();
+
+    renderAuthApp({
+      initialEntries: [{ pathname: ROUTES.verifyEmail, state: { email: 'paciente@correo.com' } }],
+    });
+
+    const codeInputs = screen.getAllByRole('textbox');
+    const firstCodeInput = codeInputs[0]!;
+    const secondCodeInput = codeInputs[1]!;
+
+    await user.type(firstCodeInput, '1');
+    await user.type(secondCodeInput, '2');
+    await user.click(screen.getByRole('button', { name: /^verificar$/i }));
+
+    expect(screen.getByText(/ingresa un c.digo v.lido de 6 d.gitos/i)).toBeInTheDocument();
+  });
+
+  it('acepta un codigo valido de 6 digitos y redirige al login', async () => {
+    const user = userEvent.setup();
+
+    renderAuthApp({
+      initialEntries: [{ pathname: ROUTES.verifyEmail, state: { email: 'paciente@correo.com' } }],
+    });
+
+    const firstCodeInput = screen.getAllByRole('textbox')[0]!;
+
+    await user.click(firstCodeInput);
+    await user.paste('123456');
+    await user.click(screen.getByRole('button', { name: /^verificar$/i }));
+
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /bienvenido/i,
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it('mantiene el cooldown de reenvio incluso despues de recargar la pagina', () => {
+    persistVerifyEmailCooldown(60);
+
+    renderAuthApp({
+      initialEntries: [{ pathname: ROUTES.verifyEmail, state: { email: 'paciente@correo.com' } }],
+    });
+
+    expect(screen.getByText(/podr.s solicitar un nuevo c.digo en/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /reenviar c.digo/i })).toBeDisabled();
   });
 
   it('marca las rutas de registro y verificacion con noindex', async () => {

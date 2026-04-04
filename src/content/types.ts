@@ -242,16 +242,85 @@ export type AuthPlaceholderContent = {
   title: string;
 };
 
-export type VerifyEmailPlaceholderContent = AuthPlaceholderContent & {
+export type VerifyEmailCodeFieldCopy = {
+  invalidMessage: string;
+  label: string;
+  placeholder: string;
+  requiredMessage: string;
+};
+
+export type VerifyEmailResultStatus = 'error' | 'idle' | 'resending' | 'submitting' | 'success';
+
+export type VerifyEmailVerificationFailureReason =
+  | 'expired'
+  | 'invalid'
+  | 'invalid_format'
+  | 'missing_email'
+  | 'rate_limited';
+
+export type VerifyEmailVerificationResult =
+  | {
+      ok: true;
+    }
+  | {
+      message: string;
+      ok: false;
+      reason: VerifyEmailVerificationFailureReason;
+    };
+
+export type VerifyEmailResendResult =
+  | {
+      cooldownSeconds: number;
+      message: string;
+      ok: true;
+    }
+  | {
+      cooldownSeconds?: number;
+      message: string;
+      ok: false;
+      reason: Exclude<VerifyEmailVerificationFailureReason, 'invalid' | 'invalid_format' | 'expired'>;
+    };
+
+export type VerifyEmailServiceInput = {
+  code: string;
+  email: string;
+};
+
+export type VerifyEmailResendInput = {
+  email: string;
+};
+
+export type VerifyEmailService = {
+  resendCode:
+    (input: VerifyEmailResendInput) => Promise<VerifyEmailResendResult> | VerifyEmailResendResult;
+  verifyCode:
+    (input: VerifyEmailServiceInput) =>
+      Promise<VerifyEmailVerificationResult> | VerifyEmailVerificationResult;
+};
+
+export type VerifyEmailContent = {
+  backHomeCta: CtaTarget;
+  codeField: VerifyEmailCodeFieldCopy;
+  cooldownMessage: string;
+  description: string;
   emailFallback: string;
   emailPrefix: string;
+  emailRequiredMessage: string;
+  loginCta: CtaTarget;
+  meta: AuthMeta;
+  resendIdleLabel: string;
+  resendSuccessMessage: string;
+  resendSubmittingLabel: string;
+  submitLabel: string;
+  submitSubmittingLabel: string;
+  title: string;
 };
 
 export type AuthContent = {
   forgotPassword: AuthPlaceholderContent;
   login: LoginContent;
   register: RegisterContent;
-  verifyEmail: VerifyEmailPlaceholderContent;
+  verifyEmail: VerifyEmailContent;
 };
 
 export type LoginFormValues = {
@@ -327,4 +396,17 @@ export type NormalizedPatientRegisterPayload = {
         phone: string;
       }
     | null;
+};
+
+export type VerifyEmailFormValues = {
+  codeDigits: string[];
+};
+
+export type VerifyEmailFormErrors = Partial<Record<'code', string>>;
+
+export type VerifyEmailFormState = {
+  errors: VerifyEmailFormErrors;
+  status: VerifyEmailResultStatus;
+  statusMessage: string | null;
+  values: VerifyEmailFormValues;
 };

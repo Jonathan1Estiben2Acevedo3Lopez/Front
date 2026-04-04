@@ -6,10 +6,11 @@ import { ROUTES } from '@/constants/routes';
 import { classNames } from '@/lib/classNames';
 
 type AuthShellProps = PropsWithChildren<{
+  footerClassName?: string;
   mainClassName?: string;
 }>;
 
-export function AuthShell({ children, mainClassName }: AuthShellProps) {
+export function AuthShell({ children, footerClassName, mainClassName }: AuthShellProps) {
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-surface">
       <div
@@ -43,7 +44,12 @@ export function AuthShell({ children, mainClassName }: AuthShellProps) {
       >
         {children}
       </main>
-      <footer className="relative z-10 px-4 pb-5 pt-2 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-ink-muted/65 sm:text-[11px]">
+      <footer
+        className={classNames(
+          'relative z-10 px-4 pb-5 pt-2 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-ink-muted/65 sm:text-[11px]',
+          footerClassName,
+        )}
+      >
         {`\u00A9 ${new Date().getFullYear()} Docqee. Atenci\u00F3n odontol\u00F3gica universitaria con tono institucional.`}
       </footer>
     </div>

@@ -25,6 +25,7 @@ import type {
 } from '@/content/types';
 import { classNames } from '@/lib/classNames';
 import { patientRegisterCatalogDataSource } from '@/lib/patientRegisterCatalogDataSource';
+import { persistPendingVerificationEmail } from '@/lib/verifyEmailService';
 
 type RegisterPageProps = {
   catalogDataSource?: PatientRegisterCatalogDataSource;
@@ -219,7 +220,7 @@ function SelectField({
         aria-describedby={messageId}
         aria-invalid={Boolean(error)}
         className={classNames(
-          'w-full rounded-xl border border-slate-200/80 bg-surface-high px-4 py-3 text-sm text-ink transition-all duration-300',
+          'w-full rounded-xl border border-slate-200/80 bg-surface-high px-4 py-3.5 text-base leading-6 text-ink transition-all duration-300 sm:py-3 sm:text-sm',
           'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/12',
           disabled
             ? 'cursor-not-allowed bg-slate-100 text-ghost'
@@ -238,6 +239,7 @@ function SelectField({
         </option>
         {options.map((option) => (
           <option
+            className="text-base"
             key={option.id}
             value={option.id}
           >
@@ -968,6 +970,8 @@ export function RegisterPage({
     }
 
     const normalizedPayload = normalizeRegisterPayload(formState.values, showTutor);
+
+    persistPendingVerificationEmail(normalizedPayload.patient.email);
 
     navigate(ROUTES.verifyEmail, {
       state: { email: normalizedPayload.patient.email },

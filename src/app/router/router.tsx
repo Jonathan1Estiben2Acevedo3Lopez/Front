@@ -25,10 +25,8 @@ export const router = createBrowserRouter([
   {
     path: ROUTES.verifyEmail,
     lazy: async () => {
-      const { VerifyEmailPlaceholderPage } = await import(
-        '@/pages/auth/verify-email/VerifyEmailPlaceholderPage'
-      );
-      return { Component: VerifyEmailPlaceholderPage };
+      const { VerifyEmailPage } = await import('@/pages/auth/verify-email/VerifyEmailPage');
+      return { Component: VerifyEmailPage };
     },
   },
   {
