@@ -1,4 +1,8 @@
 export const ROUTES = {
+  adminCredentials: '/admin/credenciales',
+  adminRegisterUniversity: '/admin/universidades/registrar',
+  adminRoot: '/admin',
+  adminUniversities: '/admin/universidades',
   forgotPassword: '/recuperar-contrasena',
   home: '/',
   login: '/login',

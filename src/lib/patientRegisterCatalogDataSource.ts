@@ -31,6 +31,14 @@ const cities: CityOption[] = [
     id: 'city-cali',
     label: 'Cali',
   },
+  {
+    id: 'city-barranquilla',
+    label: 'Barranquilla',
+  },
+  {
+    id: 'city-pereira',
+    label: 'Pereira',
+  },
 ];
 
 const localities: LocalityOption[] = [
@@ -78,6 +86,36 @@ const localities: LocalityOption[] = [
     cityId: 'city-cali',
     id: 'locality-cali-comuna-22',
     label: 'Comuna 22',
+  },
+  {
+    cityId: 'city-barranquilla',
+    id: 'locality-barranquilla-riomar',
+    label: 'Riomar',
+  },
+  {
+    cityId: 'city-barranquilla',
+    id: 'locality-barranquilla-norte-centro-historico',
+    label: 'Norte-Centro Historico',
+  },
+  {
+    cityId: 'city-barranquilla',
+    id: 'locality-barranquilla-metropolitana',
+    label: 'Metropolitana',
+  },
+  {
+    cityId: 'city-pereira',
+    id: 'locality-pereira-centro',
+    label: 'Comuna Centro',
+  },
+  {
+    cityId: 'city-pereira',
+    id: 'locality-pereira-cuba',
+    label: 'Cuba',
+  },
+  {
+    cityId: 'city-pereira',
+    id: 'locality-pereira-poblado',
+    label: 'Poblado I',
   },
 ];
 

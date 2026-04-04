@@ -550,3 +550,50 @@ export type ForgotPasswordFormState = {
   step: ForgotPasswordFlowStep;
   values: ForgotPasswordFormValues;
 };
+
+export type UniversityStatus = 'active' | 'inactive' | 'pending';
+
+export type CredentialDeliveryStatus = 'generated' | 'sent';
+
+export type AdminUniversity = {
+  adminEmail: string;
+  adminFirstName: string;
+  adminLastName: string;
+  adminPhone: string | null;
+  createdAt: string;
+  credentialId: string | null;
+  id: string;
+  mainCity: string;
+  mainCityId: string;
+  mainLocality: string;
+  mainLocalityId: string;
+  name: string;
+  status: UniversityStatus;
+};
+
+export type PendingCredential = {
+  deliveryStatus: CredentialDeliveryStatus;
+  id: string;
+  lastSentAt: string | null;
+  sentCount: number;
+  universityId: string;
+};
+
+export type AdminModuleState = {
+  credentials: PendingCredential[];
+  universities: AdminUniversity[];
+};
+
+export type RegisterUniversityFormValues = {
+  adminEmail: string;
+  adminFirstName: string;
+  adminLastName: string;
+  adminPhone: string;
+  cityId: string;
+  mainLocalityId: string;
+  name: string;
+};
+
+export type RegisterUniversityFormField = keyof RegisterUniversityFormValues;
+
+export type RegisterUniversityFormErrors = Partial<Record<RegisterUniversityFormField, string>>;
