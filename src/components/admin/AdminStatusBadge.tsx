@@ -1,11 +1,18 @@
-import type { CredentialDeliveryStatus, UniversityStatus } from '@/content/types';
-import { adminContent } from '@/content/adminContent';
+import type {
+  CredentialDeliveryStatus,
+  PersonOperationalStatus,
+  UniversityStatus,
+} from '@/content/types';
 import { classNames } from '@/lib/classNames';
 
 type AdminStatusBadgeProps =
   | {
       entity: 'credential';
       status: CredentialDeliveryStatus;
+    }
+  | {
+      entity: 'student' | 'teacher';
+      status: PersonOperationalStatus;
     }
   | {
       entity: 'university';
@@ -17,6 +24,10 @@ const badgeStyles = {
     generated: 'bg-sky-50 text-sky-700 ring-sky-200',
     sent: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
   },
+  person: {
+    active: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+    inactive: 'bg-slate-100 text-slate-700 ring-slate-200',
+  },
   university: {
     active: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
     inactive: 'bg-slate-100 text-slate-700 ring-slate-200',
@@ -24,16 +35,36 @@ const badgeStyles = {
   },
 } as const;
 
+const badgeLabels = {
+  credential: {
+    generated: 'Generada',
+    sent: 'Enviada',
+  },
+  person: {
+    active: 'Activo',
+    inactive: 'Inactivo',
+  },
+  university: {
+    active: 'Activa',
+    inactive: 'Inactiva',
+    pending: 'Pendiente',
+  },
+} as const;
+
 export function AdminStatusBadge(props: AdminStatusBadgeProps) {
   const label =
     props.entity === 'credential'
-      ? adminContent.statusLabels.credential[props.status]
-      : adminContent.statusLabels.university[props.status];
+      ? badgeLabels.credential[props.status]
+      : props.entity === 'university'
+        ? badgeLabels.university[props.status]
+        : badgeLabels.person[props.status];
 
   const tone =
     props.entity === 'credential'
       ? badgeStyles.credential[props.status]
-      : badgeStyles.university[props.status];
+      : props.entity === 'university'
+        ? badgeStyles.university[props.status]
+        : badgeStyles.person[props.status];
 
   return (
     <span

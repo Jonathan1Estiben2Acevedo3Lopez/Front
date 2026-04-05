@@ -67,6 +67,86 @@ export const router = createBrowserRouter([
     ],
   },
   {
+    path: ROUTES.universityRoot,
+    lazy: async () => {
+      const { UniversityAdminLayout } = await import(
+        '@/pages/university-admin/UniversityAdminLayout'
+      );
+      return { Component: UniversityAdminLayout };
+    },
+    children: [
+      {
+        index: true,
+        Component: function UniversityIndexRedirect() {
+          return <Navigate replace to={ROUTES.universityInstitution} />;
+        },
+      },
+      {
+        path: 'informacion-institucional',
+        lazy: async () => {
+          const { UniversityInstitutionPage } = await import(
+            '@/pages/university-admin/institution/UniversityInstitutionPage'
+          );
+          return { Component: UniversityInstitutionPage };
+        },
+      },
+      {
+        path: 'estudiantes',
+        lazy: async () => {
+          const { UniversityStudentsPage } = await import(
+            '@/pages/university-admin/students/UniversityStudentsPage'
+          );
+          return { Component: UniversityStudentsPage };
+        },
+      },
+      {
+        path: 'estudiantes/registrar',
+        lazy: async () => {
+          const { UniversityRegisterStudentPage } = await import(
+            '@/pages/university-admin/students/UniversityRegisterStudentPage'
+          );
+          return { Component: UniversityRegisterStudentPage };
+        },
+      },
+      {
+        path: 'docentes',
+        lazy: async () => {
+          const { UniversityTeachersPage } = await import(
+            '@/pages/university-admin/teachers/UniversityTeachersPage'
+          );
+          return { Component: UniversityTeachersPage };
+        },
+      },
+      {
+        path: 'docentes/registrar',
+        lazy: async () => {
+          const { UniversityRegisterTeacherPage } = await import(
+            '@/pages/university-admin/teachers/UniversityRegisterTeacherPage'
+          );
+          return { Component: UniversityRegisterTeacherPage };
+        },
+      },
+      {
+        path: 'carga-masiva',
+        lazy: async () => {
+          const { UniversityBulkUploadPage } = await import(
+            '@/pages/university-admin/bulk-upload/UniversityBulkUploadPage'
+          );
+          return { Component: UniversityBulkUploadPage };
+        },
+      },
+      {
+        path: 'credenciales',
+        lazy: async () => {
+          const { UniversityCredentialsPage } = await import(
+            '@/pages/university-admin/credentials/UniversityCredentialsPage'
+          );
+          return { Component: UniversityCredentialsPage };
+        },
+      },
+    ],
+  },
+  {
     path: ROUTES.forgotPassword,
     lazy: async () => {
       const { ForgotPasswordPage } = await import('@/pages/auth/forgot-password/ForgotPasswordPage');

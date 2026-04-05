@@ -147,7 +147,7 @@ describe('Admin pages', () => {
 
     const universityRow = screen.getByText(/Universidad del Sur Clinico/i).closest('tr');
     expect(universityRow).not.toBeNull();
-    expect(within(universityRow!).getByText(/^Pendiente$/i)).toBeInTheDocument();
+    expect(within(universityRow!).getAllByText(/^Pendiente$/i)).not.toHaveLength(0);
 
     await user.click(screen.getByRole('link', { name: /Envio de Credenciales/i }));
 
@@ -188,7 +188,7 @@ describe('Admin pages', () => {
     const universityRow = await screen.findByText(/Universidad del Pacifico Dental/i);
     const pendingRow = universityRow.closest('tr');
     expect(pendingRow).not.toBeNull();
-    expect(within(pendingRow!).getByText(/^Pendiente$/i)).toBeInTheDocument();
+    expect(within(pendingRow!).getAllByText(/^Pendiente$/i)).not.toHaveLength(0);
   });
 
   it('eliminar remueve la credencial pendiente y la universidad asociada', async () => {

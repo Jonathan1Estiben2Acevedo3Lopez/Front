@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#e6e8ea",
+                    "outline": "#6f787d",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f2f4f6",
+                    "inverse-surface": "#2d3133",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#191c1e",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary-container": "#cdd6db",
+                    "tertiary-container": "#545d62",
+                    "on-secondary-fixed": "#0b1c30",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "secondary-container": "#d0e1fb",
+                    "on-secondary-container": "#54647a",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "tertiary": "#3d454a",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "tertiary-fixed": "#dbe4ea",
+                    "on-primary-container": "#96defa",
+                    "on-primary-fixed-variant": "#004d61",
+                    "on-primary-fixed": "#001f28",
+                    "secondary": "#505f76",
+                    "primary-container": "#00647c",
+                    "primary-fixed": "#b7eaff",
+                    "on-surface-variant": "#3f484c",
+                    "tertiary-fixed-dim": "#bfc8ce",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#141d21",
+                    "surface": "#f7f9fb",
+                    "on-error": "#ffffff",
+                    "background": "#f7f9fb",
+                    "outline-variant": "#bfc8cd",
+                    "secondary-fixed": "#d3e4fe",
+                    "surface-container": "#eceef0",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "error": "#ba1a1a",
+                    "on-surface": "#191c1e",
+                    "surface-bright": "#f7f9fb",
+                    "inverse-primary": "#88d1ec",
+                    "primary": "#004b5d",
+                    "on-tertiary-fixed-variant": "#3f484d",
+                    "surface-tint": "#08677f",
+                    "primary-fixed-dim": "#88d1ec"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col z-40 bg-slate-50 dark:bg-slate-900 h-screen w-64 border-r border-slate-200 dark:border-slate-800">
+<div class="p-6 flex flex-col gap-1">
+<div class="flex items-center gap-3 mb-6">
+<img class="w-10 h-10 rounded-lg" data-alt="minimalist modern university emblem logo in cyan and white high contrast professional design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPAYxdFTiRs5WIhj2hjG1NuGQpx2HlZq4HISS-ZYoaNt8sit0vSWxZKknvx1wHcMFL2hC38hH4H9jOuJoefs0yv4ZrQ0CCoJu-t3XhqvsYj_VXVsItN9-Ug7NYvPeXb0dFakv3FJ5ntp-YS1ZPuoDZKBHHV1zGFVvncXLnbEUxHPjLurF-8QT3rpo9-O7h8ZL4MMiPvailRspEdIpSq0G6QiiCo5A9bRYUSorTeq_pasiSz4pTc93nf71RdqxAt7Mw8Y75YLVpkMn-"/>
+<div class="flex flex-col">
+<span class="text-xl font-bold text-cyan-900 dark:text-cyan-100">Docqee Admin</span>
+<span class="text-xs text-slate-500 font-medium">Gestión Universitaria</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col px-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="font-medium">Información Institucional</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-medium">Estudiantes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span class="font-medium">Docentes</span>
+</a>
+<!-- Active Tab: Carga Masiva -->
+<a class="flex items-center gap-3 px-4 py-3 text-cyan-700 dark:text-cyan-300 font-bold border-r-4 border-cyan-700 dark:border-cyan-400 bg-cyan-50/50 dark:bg-cyan-900/20 transition-all rounded-l-lg" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span class="font-medium">Carga Masiva</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="vpn_key">vpn_key</span>
+<span class="font-medium">Credenciales</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-error transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-medium">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-8 z-30 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-black text-cyan-800 dark:text-cyan-400 font-headline">Carga Masiva de Datos</h2>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-sm font-semibold text-slate-600 dark:text-slate-400 font-body">Administrador Universitario</span>
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center border border-outline-variant">
+<img class="w-full h-full rounded-full object-cover" data-alt="portrait of professional university administrator in professional attire soft office lighting corporate profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9gTY-IFby2_3PWftCkGCS5w1tikdgF6PZjipBnRAQCHrV-R1jYsz8SNMmmG7myj1w2fNvqpSsiEGMSto0EzbEF3ZRUXwI59ufQsHQUA802JFJf8a2zO1Qj014FXkRomqtF-puqlORKxrLC31yaEhKiZ41MU76-i3GPQHCS0ZAbG_ciz8rQH6WT9fd0Lfee_Y5BqdRdH-NzWmPUWjFweYpBHDCSQ25Q-z7dMTT5ZFITx805c4PJgcfQi83NjB8Y8ddA0-cNACjDSEg"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pl-64 pt-16 min-h-screen bg-surface">
+<div class="p-8 max-w-6xl mx-auto">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-sm text-secondary mb-8">
+<span class="material-symbols-outlined text-sm" data-icon="home">home</span>
+<span class="material-symbols-outlined text-xs" data-icon="chevron_right">chevron_right</span>
+<span>Administración</span>
+<span class="material-symbols-outlined text-xs" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-semibold">Carga Masiva</span>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Block 1: Descargar Plantilla (Bento style small) -->
+<section class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-white p-8 rounded-xl shadow-sm border border-surface-container-high h-full">
+<div class="w-12 h-12 bg-primary-container/10 rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary-container text-3xl" data-icon="download">download</span>
+</div>
+<h3 class="text-xl font-bold mb-2 text-on-surface font-headline">Descargar Plantilla</h3>
+<p class="text-sm text-secondary mb-8 font-body leading-relaxed">
+                            Selecciona el tipo de información que deseas cargar para obtener el formato oficial .xlsx.
+                        </p>
+<div class="space-y-6">
+<div class="flex flex-col gap-3">
+<label class="text-xs font-bold uppercase tracking-wider text-outline">Tipo de Registro</label>
+<div class="grid grid-cols-1 gap-2">
+<button class="flex items-center justify-between p-4 rounded-lg border-2 border-primary bg-primary/5 text-primary text-left transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-semibold">Estudiantes</span>
+</div>
+<span class="material-symbols-outlined text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<button class="flex items-center justify-between p-4 rounded-lg border border-outline-variant hover:border-primary/50 text-on-surface-variant text-left transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span class="font-semibold">Docentes</span>
+</div>
+</button>
+</div>
+</div>
+<button class="w-full py-4 bg-primary-container text-on-primary rounded-lg font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                                Descargar Plantilla Excel
+                            </button>
+</div>
+</div>
+</section>
+<!-- Block 2: Subir Archivo (Bento style large) -->
+<section class="lg:col-span-8 flex flex-col gap-6">
+<div class="bg-white p-8 rounded-xl shadow-sm border border-surface-container-high h-full">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-xl font-bold text-on-surface font-headline">Subir Archivo de Datos</h3>
+<p class="text-sm text-secondary font-body">Arrastra tu archivo o búscalo en tu ordenador.</p>
+</div>
+<div class="px-3 py-1 rounded-full bg-surface-container-high text-xs font-bold text-secondary uppercase">
+                                Formatos: .xlsx, .csv
+                            </div>
+</div>
+<!-- Drag and Drop Zone -->
+<div class="relative group border-2 border-dashed border-outline-variant rounded-xl p-12 bg-surface-container-lowest flex flex-col items-center justify-center text-center hover:border-primary-container hover:bg-primary/5 transition-all cursor-pointer">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-outline group-hover:text-primary-container text-4xl" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<h4 class="text-lg font-bold text-on-surface mb-2">Suelte el archivo aquí</h4>
+<p class="text-sm text-outline mb-6">o haz clic para seleccionar uno de tus carpetas</p>
+<span class="px-6 py-2 border border-primary-container text-primary-container rounded-full text-sm font-bold">Seleccionar Archivo</span>
+</div>
+<!-- File Selected State (Visible when file is "uploaded") -->
+<div class="mt-8 p-4 bg-surface-container-low rounded-lg border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-green-100 text-green-700 rounded flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">lista_estudiantes_2024_Q3.xlsx</p>
+<p class="text-xs text-secondary">2.4 MB • Preparado para validar</p>
+</div>
+</div>
+<button class="text-error hover:bg-error/10 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- Action Buttons -->
+<div class="mt-10 flex gap-4">
+<button class="flex-1 py-4 border-2 border-primary-container text-primary-container font-bold rounded-lg flex items-center justify-center gap-2 hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+                                Validar Datos
+                            </button>
+<button class="flex-1 py-4 bg-primary-container text-on-primary font-bold rounded-lg flex items-center justify-center gap-2 opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+                                Procesar Carga
+                            </button>
+</div>
+</div>
+</section>
+<!-- Status Feedback Grid -->
+<!-- Processing History / Info -->
+</div>
+</div>
+</main>
+</body></html>

@@ -86,6 +86,7 @@ export const adminContent = {
       firstName: 'Laura',
       lastName: 'Gomez',
     },
+    homePath: ROUTES.home,
     eyebrow: 'Panel administrativo',
     logoutCta: {
       kind: 'internal',
@@ -93,8 +94,18 @@ export const adminContent = {
       to: ROUTES.login,
     },
     navigation: [
-      { label: 'Universidades', to: ROUTES.adminUniversities },
-      { label: 'Envio de Credenciales', to: ROUTES.adminCredentials },
+      {
+        icon: 'building2',
+        label: 'Universidades',
+        matchPrefix: ROUTES.adminUniversities,
+        to: ROUTES.adminUniversities,
+      },
+      {
+        icon: 'key-round',
+        label: 'Envio de Credenciales',
+        matchPrefix: ROUTES.adminCredentials,
+        to: ROUTES.adminCredentials,
+      },
     ],
     subtitle:
       'Controla el registro, consolidacion y acceso inicial de las universidades aliadas.',

@@ -597,3 +597,155 @@ export type RegisterUniversityFormValues = {
 export type RegisterUniversityFormField = keyof RegisterUniversityFormValues;
 
 export type RegisterUniversityFormErrors = Partial<Record<RegisterUniversityFormField, string>>;
+
+export type AdminShellNavigationIcon =
+  | 'badge'
+  | 'building2'
+  | 'graduation-cap'
+  | 'key-round'
+  | 'upload';
+
+export type AdminShellNavigationItem = {
+  icon: AdminShellNavigationIcon;
+  label: string;
+  matchPrefix?: `/${string}`;
+  to: `/${string}`;
+};
+
+export type AdminShellContent = {
+  adminUser: {
+    firstName: string;
+    lastName: string;
+  };
+  homePath?: `/${string}`;
+  logoutCta: {
+    label: string;
+    to: `/${string}`;
+  };
+  navigation: readonly AdminShellNavigationItem[];
+  title: string;
+};
+
+export type PersonOperationalStatus = 'active' | 'inactive';
+
+export type UniversityInstitutionProfile = {
+  adminEmail: string;
+  adminPhone: string;
+  id: string;
+  logoAlt: string;
+  logoFileName: string | null;
+  logoSrc: string | null;
+  mainCity: string;
+  mainCityId: string;
+  mainLocality: string;
+  mainLocalityId: string;
+  name: string;
+};
+
+export type UniversityStudent = {
+  createdAt: string;
+  credentialId: string | null;
+  documentNumber: string;
+  documentTypeCode: string;
+  documentTypeId: string;
+  email: string;
+  firstName: string;
+  id: string;
+  lastName: string;
+  phone: string;
+  semester: string;
+  status: PersonOperationalStatus;
+};
+
+export type UniversityTeacher = {
+  createdAt: string;
+  documentNumber: string;
+  documentTypeCode: string;
+  documentTypeId: string;
+  firstName: string;
+  id: string;
+  lastName: string;
+  status: PersonOperationalStatus;
+};
+
+export type UniversityStudentCredential = {
+  deliveryStatus: CredentialDeliveryStatus;
+  id: string;
+  lastSentAt: string | null;
+  sentCount: number;
+  studentId: string;
+};
+
+export type UniversityBulkTemplateType = 'students' | 'teachers';
+
+export type UniversityBulkUploadStatus =
+  | 'file_selected'
+  | 'idle'
+  | 'invalid'
+  | 'processed'
+  | 'validated';
+
+export type UniversityBulkUploadState = {
+  errors: string[];
+  fileName: string | null;
+  status: UniversityBulkUploadStatus;
+  templateType: UniversityBulkTemplateType;
+};
+
+export type UniversityAdminModuleState = {
+  credentials: UniversityStudentCredential[];
+  institutionProfile: UniversityInstitutionProfile;
+  students: UniversityStudent[];
+  teachers: UniversityTeacher[];
+};
+
+export type UniversityInstitutionFormValues = {
+  adminEmail: string;
+  adminPhone: string;
+  cityId: string;
+  logoFileName: string | null;
+  logoSrc: string | null;
+  mainLocalityId: string;
+  name: string;
+};
+
+export type UniversityInstitutionFormField = keyof UniversityInstitutionFormValues;
+
+export type UniversityInstitutionFormErrors = Partial<
+  Record<UniversityInstitutionFormField, string>
+>;
+
+export type UniversityPasswordFormValues = {
+  confirmPassword: string;
+  currentPassword: string;
+  newPassword: string;
+};
+
+export type UniversityPasswordFormField = keyof UniversityPasswordFormValues;
+
+export type UniversityPasswordFormErrors = Partial<Record<UniversityPasswordFormField, string>>;
+
+export type RegisterStudentFormValues = {
+  documentNumber: string;
+  documentTypeId: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  semester: string;
+};
+
+export type RegisterStudentFormField = keyof RegisterStudentFormValues;
+
+export type RegisterStudentFormErrors = Partial<Record<RegisterStudentFormField, string>>;
+
+export type RegisterTeacherFormValues = {
+  documentNumber: string;
+  documentTypeId: string;
+  firstName: string;
+  lastName: string;
+};
+
+export type RegisterTeacherFormField = keyof RegisterTeacherFormValues;
+
+export type RegisterTeacherFormErrors = Partial<Record<RegisterTeacherFormField, string>>;

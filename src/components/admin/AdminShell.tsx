@@ -1,28 +1,39 @@
 import type { PropsWithChildren } from 'react';
 import { useEffect, useState } from 'react';
-import { Building2, ChevronLeft, ChevronRight, KeyRound, LogOut } from 'lucide-react';
+import {
+  Badge,
+  Building2,
+  ChevronLeft,
+  ChevronRight,
+  GraduationCap,
+  KeyRound,
+  LogOut,
+  Upload,
+} from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 import { LogoMark } from '@/components/ui/LogoMark';
 import { ROUTES } from '@/constants/routes';
 import { adminContent } from '@/content/adminContent';
+import type { AdminShellContent, AdminShellNavigationIcon } from '@/content/types';
 import { classNames } from '@/lib/classNames';
 
-type AdminShellProps = PropsWithChildren;
+type AdminShellProps = PropsWithChildren<{
+  content?: AdminShellContent;
+}>;
 
 const SIDEBAR_STATE_STORAGE_KEY = 'docqee-admin-sidebar-collapsed';
 
-const navigationIcons = {
-  [ROUTES.adminCredentials]: KeyRound,
-  [ROUTES.adminUniversities]: Building2,
-} as const;
+const navigationIcons: Record<AdminShellNavigationIcon, typeof Building2> = {
+  badge: Badge,
+  building2: Building2,
+  'graduation-cap': GraduationCap,
+  'key-round': KeyRound,
+  upload: Upload,
+};
 
-function isNavigationItemActive(targetPath: string, pathname: string) {
-  if (targetPath === ROUTES.adminUniversities) {
-    return pathname.startsWith(ROUTES.adminUniversities);
-  }
-
-  return pathname.startsWith(targetPath);
+function isNavigationItemActive(targetPath: string, pathname: string, matchPrefix?: string) {
+  return pathname.startsWith(matchPrefix ?? targetPath);
 }
 
 function getStoredSidebarState() {
@@ -37,12 +48,13 @@ function getStoredSidebarState() {
   }
 }
 
-export function AdminShell({ children }: AdminShellProps) {
+export function AdminShell({ children, content = adminContent.shell }: AdminShellProps) {
   const location = useLocation();
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(getStoredSidebarState);
-  const adminInitials = `${adminContent.shell.adminUser.firstName.charAt(0)}${adminContent.shell.adminUser.lastName.charAt(0)}`.toUpperCase();
-  const adminFullName = `${adminContent.shell.adminUser.firstName} ${adminContent.shell.adminUser.lastName}`;
+  const adminInitials = `${content.adminUser.firstName.charAt(0)}${content.adminUser.lastName.charAt(0)}`.toUpperCase();
+  const adminFullName = `${content.adminUser.firstName} ${content.adminUser.lastName}`;
   const sidebarToggleLabel = isSidebarCollapsed ? 'Abrir menu lateral' : 'Cerrar menu lateral';
+  const homePath = content.homePath ?? ROUTES.home;
 
   useEffect(() => {
     try {
@@ -65,7 +77,7 @@ export function AdminShell({ children }: AdminShellProps) {
                 <Link
                   aria-label="Volver al inicio"
                   className="flex w-fit items-center gap-2.5"
-                  to={ROUTES.home}
+                  to={homePath}
                 >
                   <LogoMark compact size="sm" />
                   <div className="min-w-0">
@@ -73,7 +85,7 @@ export function AdminShell({ children }: AdminShellProps) {
                       Docqee
                     </p>
                     <p className="mt-[0.2rem] truncate whitespace-nowrap text-[0.58rem] font-extrabold uppercase leading-none tracking-[0.16em] text-primary sm:text-[0.62rem] sm:tracking-[0.18em]">
-                      {adminContent.shell.title}
+                      {content.title}
                     </p>
                   </div>
                 </Link>
@@ -146,9 +158,13 @@ export function AdminShell({ children }: AdminShellProps) {
                   )}
                   id="admin-sidebar-navigation"
                 >
-                  {adminContent.shell.navigation.map((item) => {
-                    const Icon = navigationIcons[item.to];
-                    const isActive = isNavigationItemActive(item.to, location.pathname);
+                  {content.navigation.map((item) => {
+                    const Icon = navigationIcons[item.icon];
+                    const isActive = isNavigationItemActive(
+                      item.to,
+                      location.pathname,
+                      item.matchPrefix,
+                    );
 
                     return (
                       <Link
@@ -188,8 +204,8 @@ export function AdminShell({ children }: AdminShellProps) {
                       'flex items-center rounded-2xl text-sm font-semibold text-ink-muted transition-all duration-200 hover:bg-surface hover:text-primary',
                       isSidebarCollapsed ? 'justify-center px-0 py-3' : 'gap-3 px-4 py-3',
                     )}
-                    title={isSidebarCollapsed ? adminContent.shell.logoutCta.label : undefined}
-                    to={ROUTES.login}
+                    title={isSidebarCollapsed ? content.logoutCta.label : undefined}
+                    to={content.logoutCta.to}
                   >
                     <LogOut aria-hidden="true" className="h-4.5 w-4.5 shrink-0" />
                     <span
@@ -198,7 +214,7 @@ export function AdminShell({ children }: AdminShellProps) {
                         isSidebarCollapsed ? 'lg:max-w-0 lg:opacity-0' : 'lg:max-w-[12rem] lg:opacity-100',
                       )}
                     >
-                      {adminContent.shell.logoutCta.label}
+                      {content.logoutCta.label}
                     </span>
                   </Link>
                 </div>
