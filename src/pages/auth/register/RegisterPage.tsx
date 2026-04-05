@@ -750,7 +750,7 @@ export function RegisterPage({
       try {
         const [documentTypes, cities] = await Promise.all([
           resolveCatalogResult(catalogDataSource.getDocumentTypes()),
-          resolveCatalogResult(catalogDataSource.getCities()),
+          resolveCatalogResult(catalogDataSource.loadCities ? catalogDataSource.loadCities() : catalogDataSource.getCities()),
         ]);
 
         if (isCancelled) {
@@ -809,7 +809,7 @@ export function RegisterPage({
 
       try {
         const localities = await resolveCatalogResult(
-          catalogDataSource.getLocalitiesByCity(formState.values.cityId),
+          catalogDataSource.loadLocalitiesByCity ? catalogDataSource.loadLocalitiesByCity(formState.values.cityId) : catalogDataSource.getLocalitiesByCity(formState.values.cityId),
         );
 
         if (isCancelled) {
@@ -1126,7 +1126,7 @@ export function RegisterPage({
                     id: option,
                     label: option,
                   }))}
-                  placeholder="Selecciona una opción"
+                  placeholder="Selecciona una opciÃ³n"
                   value={formState.values.sex}
                   onBlur={() => handleFieldBlur('sex')}
                   onChange={(value) => updateFieldValue('sex', value as PatientSex)}

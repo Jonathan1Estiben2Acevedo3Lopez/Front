@@ -194,7 +194,7 @@ export function UniversityInstitutionPage({
       setCitiesState(createEmptyCatalogState('loading'));
 
       try {
-        const cities = await resolveCatalogResult(catalogDataSource.getCities());
+        const cities = await resolveCatalogResult(catalogDataSource.loadCities ? catalogDataSource.loadCities() : catalogDataSource.getCities());
 
         if (isCancelled) {
           return;
@@ -238,7 +238,7 @@ export function UniversityInstitutionPage({
 
       try {
         const localities = await resolveCatalogResult(
-          catalogDataSource.getLocalitiesByCity(values.cityId),
+          catalogDataSource.loadLocalitiesByCity ? catalogDataSource.loadLocalitiesByCity(values.cityId) : catalogDataSource.getLocalitiesByCity(values.cityId),
         );
 
         if (isCancelled) {

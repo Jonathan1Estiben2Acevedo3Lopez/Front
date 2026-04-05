@@ -100,6 +100,8 @@ export type PatientRegisterCatalogDataSource = {
   getCities: () => Promise<CityOption[]> | CityOption[];
   getDocumentTypes: () => Promise<DocumentTypeOption[]> | DocumentTypeOption[];
   getLocalitiesByCity: (cityId: string) => Promise<LocalityOption[]> | LocalityOption[];
+  loadCities?: () => Promise<CityOption[]>;
+  loadLocalitiesByCity?: (cityId: string) => Promise<LocalityOption[]>;
 };
 
 export type AsyncCatalogStatus = 'idle' | 'loading' | 'ready' | 'error';
